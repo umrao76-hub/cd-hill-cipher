@@ -1,0 +1,5 @@
+configuration,entries,distinct_symbols,u1,u3,u5,u7,u9,u11,u15,u17,u19,u21,u23,u25,chi2,df,log10_p,note
+"Sec 6.2 base, re-seed 30",10000,3,8,14,9978,0,0,0,0,0,0,0,0,0,109472.893,11,-23752.133,manuscript Table 3 configuration
+"Sec 5 base, re-seed N*=3",2000,4,0,0,1,1,2,1996,0,0,0,0,0,0,21904.132,11,-4739.963,
+Ext 7.3 feedback eps=0.1 (random plaintext),2000,5,0,0,1,0,1,1059,938,1,0,0,0,0,10007.968,11,-2158.274,exploratory; plaintext-dependent
+Ext 7.4 switching (Remark 21 variant),2000,2,0,0,0,0,0,1000,0,1000,0,0,0,0,10000.0,11,-2156.546,exploratory; converges to a 2-cycle

@@ -1,0 +1,82 @@
+{
+  "prop13": {
+    "diagonal": {
+      "class": "diagonal",
+      "positive_diagonal": true,
+      "checked_up_to": 8,
+      "walk_mismatches": [],
+      "padding_violations": []
+    },
+    "fully coupled J/10": {
+      "class": "fully coupled",
+      "positive_diagonal": true,
+      "checked_up_to": 8,
+      "walk_mismatches": [],
+      "padding_violations": []
+    },
+    "cycle with positive diagonal": {
+      "class": "partially coupled",
+      "positive_diagonal": true,
+      "checked_up_to": 8,
+      "walk_mismatches": [],
+      "padding_violations": []
+    },
+    "cycle without diagonal": {
+      "class": "partially coupled",
+      "positive_diagonal": false,
+      "checked_up_to": 8,
+      "walk_mismatches": [],
+      "padding_violations": []
+    }
+  },
+  "prop26_symbolic": {
+    "b": 4,
+    "det": "a1*a2*a3*a4 - c1*c2*c3*c4",
+    "formula_holds": true,
+    "fallback_det": "a1*a2*a3*a4",
+    "fallback_is_prod_a": true
+  },
+  "prop26_numeric": {
+    "cases": 20000,
+    "formula_mismatches": 0,
+    "fallback_cases": 2316,
+    "fallback_failures": 0
+  },
+  "power_map_reachable": {
+    "31": 8,
+    "257": 128
+  },
+  "power_map_identity_starts": {
+    "31": [
+      1,
+      30
+    ],
+    "257": [
+      1,
+      256
+    ]
+  },
+  "remark21_selector_prefix": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0
+  ],
+  "remark21_period": 2
+}

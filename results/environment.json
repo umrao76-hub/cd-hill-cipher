@@ -1,0 +1,59 @@
+{
+  "package": "cdhill",
+  "package_version": "1.0.0",
+  "python": "3.14.2",
+  "implementation": "CPython",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "dependencies": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "matplotlib": "3.11.2",
+    "pytest": "9.2.0"
+  },
+  "mode": "full",
+  "random_generator": "Python random.Random (Mersenne Twister), one instance per experiment",
+  "seeds": {
+    "kpa_experiment (Sec. 6.1, as stated in manuscript)": 1,
+    "freezing_experiment (Sec. 6.2, as stated in manuscript)": 2,
+    "replication_ensemble (this repository)": [
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120
+    ],
+    "v02 random instances": 20261,
+    "v03 random instances": 20262,
+    "v04 Remark 8 Monte Carlo": 20263,
+    "v05 exploratory key streams": 20264,
+    "v08 extension tests": 20265
+  },
+  "module_runtime_s": {
+    "v01_base_cipher": 0.17,
+    "v02_horizons": 2.11,
+    "v03_theory": 8.87,
+    "v04_kpa": 116.5,
+    "v05_keystream": 15.73,
+    "v06_freezing": 86.93,
+    "v07_keyspace": 3.14,
+    "v08_extensions": 2.9,
+    "v09_figures": 9.73
+  }
+}

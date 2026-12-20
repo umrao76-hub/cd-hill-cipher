@@ -1,0 +1,35 @@
+CD-Hill verification  |  cdhill 1.0.0  |  Python 3.14.2  |  full mode
+Results directory: C:\Users\sumed\Downloads\Research Paper\cd-hill-cipher\results
+
+== v01_base_cipher: Base cipher and Section 5 worked examples (Examples 1-3) ==
+   34 checks  PASS=34  (0.17 s)
+
+== v02_horizons: Re-seeding horizon (Table 1), a priori bound (2), Proposition 5(a) ==
+   5 checks  PASS=5  (2.11 s)
+
+== v03_theory: Lemma 2, Propositions 3-4, Lemma 10 ==
+   8 checks  PASS=7  INFO=1  (8.87 s)
+
+== v04_kpa: Linear known-plaintext experiment (Section 6.1, Proposition 7, Remark 8) ==
+   13 checks  PASS=9  DISCREPANCY=1  INFO=3  (116.5 s)
+   -> DISCREPANCY: kpa.replication_rate_1 (Sec. 6.1)
+
+== v05_keystream: Key-stream distribution and structural limitation (Section 6.2, Table 3, Remark 11) ==
+   16 checks  PASS=10  INFO=6  (15.73 s)
+
+== v06_freezing: Key-stream freezing without re-seeding (Section 6.2, Proposition 5(b)) ==
+   4 checks  PASS=4  (86.93 s)
+
+== v07_keyspace: Keyspace and storage (Sections 6.3, 6.5, Remark 8, Proposition 16) ==
+   21 checks  PASS=18  INFO=3  (3.14 s)
+
+== v08_extensions: Modular extensions (Section 7, Examples 4-11) ==
+   84 checks  PASS=80  DISCREPANCY=1  INFO=3  (2.9 s)
+   -> DISCREPANCY: sec78.identity_exponent (Sec. 7.8 (Security consequence))
+
+== v09_figures ==
+   12 figure files (9.73 s)
+
+== Summary ==
+   PASS=167  DISCREPANCY=2  FAIL=0  INFO=16
+   Reports: C:\Users\sumed\Downloads\Research Paper\cd-hill-cipher\results\verification_report.md  |  C:\Users\sumed\Downloads\Research Paper\cd-hill-cipher\results\discrepancies.md

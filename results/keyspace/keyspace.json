@@ -1,0 +1,44 @@
+{
+  "GL4": {
+    "GL4_Z2": 20160,
+    "GL4_Z13": 610296923230525440,
+    "GL4_Z26": 12303585972327392870400,
+    "crt_product_ok": true,
+    "bits": 73.38149694865541
+  },
+  "remark8": {
+    "factor_Z2": "315/1024",
+    "factor_Z13": "126439004160/137858491849",
+    "p_invertible": "38894810850/137858491849",
+    "p_singular": "98963680999/137858491849",
+    "crt_factorisation_ok": true
+  },
+  "GL4_GF31_bits": 79.21828323605374,
+  "storage_dense": {
+    "K_bits": 80,
+    "total_bits": 1616,
+    "total_bytes": 202
+  },
+  "storage_diag": {
+    "K_bits": 80,
+    "total_bits": 848,
+    "total_bytes": 106
+  },
+  "working_memory": {
+    "parts": {
+      "x_n": 256,
+      "D_n": 20,
+      "v_n": 20,
+      "K_n": 80,
+      "K_inv": 80
+    },
+    "total_bits": 456,
+    "total_bytes": 57
+  },
+  "small_case_bruteforce": {
+    "GL2(Z13)": true,
+    "GL3(Z3)": true,
+    "GL2(Z5)": true,
+    "GL2(Z26)": true
+  }
+}

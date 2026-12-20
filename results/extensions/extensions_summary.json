@@ -39,7 +39,7 @@
   "prop26_numeric": {
     "cases": 20000,
     "formula_mismatches": 0,
-    "fallback_cases": 2316,
+    "fallback_cases": 2359,
     "fallback_failures": 0
   },
   "power_map_reachable": {
@@ -47,6 +47,22 @@
     "257": 128
   },
   "power_map_identity_starts": {
+    "5": [
+      1,
+      4
+    ],
+    "7": [
+      1,
+      6
+    ],
+    "11": [
+      1,
+      10
+    ],
+    "13": [
+      1,
+      12
+    ],
     "31": [
       1,
       30

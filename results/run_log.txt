@@ -1,39 +1,39 @@
 CD-Hill verification  |  cdhill 1.0.0  |  Python 3.14.2  |  full mode
 Results directory: C:\Users\sumed\Downloads\Research Paper\cd-hill-cipher\results
 
+== pytest ==
+pytest exit status: 0
+
 == v01_base_cipher: Base cipher and Section 5 worked examples (Examples 1-3) ==
-   34 checks  PASS=34  (0.09 s)
+   34 checks  PASS=34  (0.06 s)
 
 == v02_horizons: Re-seeding horizon (Table 1), a priori bound (2), Proposition 5(a) ==
-   5 checks  PASS=5  (2.2 s)
+   5 checks  PASS=5  (1.61 s)
 
 == v03_theory: Lemma 2, Propositions 3-4, Lemma 10 ==
-   8 checks  PASS=7  INFO=1  (5.54 s)
+   8 checks  PASS=7  INFO=1  (10.88 s)
 
 == v04_kpa: Linear known-plaintext experiment (Section 6.1, Proposition 7, Remark 8) ==
-   13 checks  PASS=9  DISCREPANCY=1  INFO=3  (67.46 s)
-   -> DISCREPANCY: kpa.replication_rate_1 (Sec. 6.1)
+   26 checks  PASS=21  INFO=5  (93.14 s)
 
 == v05_keystream: Key-stream distribution and structural limitation (Section 6.2, Table 3, Remark 11) ==
-   16 checks  PASS=10  INFO=6  (11.34 s)
+   17 checks  PASS=12  INFO=5  (18.21 s)
 
 == v06_freezing: Key-stream freezing without re-seeding (Section 6.2, Proposition 5(b)) ==
-   4 checks  PASS=4  (48.45 s)
+   10 checks  PASS=4  INFO=6  (84.7 s)
 
 == v07_keyspace: Keyspace and storage (Sections 6.3, 6.5, Remark 8, Proposition 16) ==
-   21 checks  PASS=18  INFO=3  (1.88 s)
+   21 checks  PASS=19  INFO=2  (3.38 s)
 
 == v08_extensions: Modular extensions (Section 7, Examples 4-11) ==
-   84 checks  PASS=80  DISCREPANCY=1  INFO=3  (9.27 s)
-   -> DISCREPANCY: sec78.identity_exponent (Sec. 7.8 (Security consequence))
+   94 checks  PASS=89  INFO=5  (6.25 s)
 
 == v10_composition: Composition of extensions (Sec. 7.10, Table 5) ==
-   7 checks  PASS=4  DISCREPANCY=1  INFO=2  (3.06 s)
-   -> DISCREPANCY: table5.feedback_gfp (Table 5, Def. 17, Prop. 18, Sec. 7.10)
+   6 checks  PASS=4  INFO=2  (5.85 s)
 
 == v09_figures ==
-   12 figure files (4.97 s)
+   12 figure files (7.46 s)
 
 == Summary ==
-   PASS=171  DISCREPANCY=3  FAIL=0  INFO=18
+   PASS=195  DISCREPANCY=0  FAIL=0  INFO=26
    Reports: C:\Users\sumed\Downloads\Research Paper\cd-hill-cipher\results\verification_report.md  |  C:\Users\sumed\Downloads\Research Paper\cd-hill-cipher\results\discrepancies.md

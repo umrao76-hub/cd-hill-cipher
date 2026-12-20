@@ -47,15 +47,15 @@
     "v10 composition tests": 20266
   },
   "module_runtime_s": {
-    "v01_base_cipher": 0.09,
-    "v02_horizons": 2.2,
-    "v03_theory": 5.54,
-    "v04_kpa": 67.46,
-    "v05_keystream": 11.34,
-    "v06_freezing": 48.45,
-    "v07_keyspace": 1.88,
-    "v08_extensions": 9.27,
-    "v10_composition": 3.06,
-    "v09_figures": 4.97
+    "v01_base_cipher": 0.06,
+    "v02_horizons": 1.61,
+    "v03_theory": 10.88,
+    "v04_kpa": 93.14,
+    "v05_keystream": 18.21,
+    "v06_freezing": 84.7,
+    "v07_keyspace": 3.38,
+    "v08_extensions": 6.25,
+    "v10_composition": 5.85,
+    "v09_figures": 7.46
   }
 }

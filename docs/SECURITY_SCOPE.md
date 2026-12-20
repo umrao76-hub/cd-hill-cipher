@@ -35,8 +35,17 @@ This is research code that reproduces a mathematical construction. It is
   meaningful for these generators.
 - **The power-map layer is not always nonlinear.** Under Definition 28 the
   exponent is 1 (mod p−1) whenever x_{n,1} < 1/(p−2) or x_{n,1} = 1. The layer
-  is then the identity and that block is linear. At best the layer multiplies
-  the cost of a per-block linear attack by φ(p−1).
+  is then the identity and that block is affine; over GF(3) it is always the
+  identity. The revised Proposition 29 and Section 7.8 state this explicitly.
+  Non-identity exponents are non-additive, but that establishes no formal
+  security, and at best the layer multiplies the cost of a per-block linear
+  attack by φ(p−1).
+- **Composition is tested for correctness only.** With g_m(c) = c/m the
+  feedback extension keeps the state in the cube for every modulus (revised
+  Proposition 18), and the repository's joint tests of feedback with switching
+  or adaptive re-seeding pass round trips over GF(257). No security property of
+  any composition is claimed; the manuscript lists the unified GF(257) product
+  cipher as future work.
 - **Keyspace** (≈ 73.4 bits for K) is well below modern standards. The
   contraction parameters add secret material whose effective entropy is not
   quantified.

@@ -83,7 +83,7 @@ static shift v, then the plaintexts.
 | `freezing/` | Freezing block for each instance (seed 2), ensemble summaries |
 | `keyspace/keyspace.json` | Exact group orders, Remark 8 factors, storage |
 | `extensions/extensions_summary.json` | Prop. 13 checks, Prop. 26 symbolic determinant, power-map data |
-| `extensions/composition_summary.json` | Sec. 7.10 instantiations over GF(257), Prop. 18 under g(c) = c/26 and c/p |
+| `extensions/composition_summary.json` | Joint-correctness tests over GF(257) (repository only) and the first-submission g(c) = c/26 regression |
 | `data/convergence.csv` | Data behind Figure 1 |
 | `figures/*.png, *.svg` | Figures 1–4 |
 | `environment.json` | Platform, versions, seeds, module runtimes |

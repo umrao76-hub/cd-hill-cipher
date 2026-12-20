@@ -53,24 +53,27 @@ def test_sufficient_gain_bound():
     assert feedback.sufficient_gain_bound(T5) == e * Fraction(26, 25)
     assert feedback.sufficient_gain_bound(T5, 257, 257) == e * Fraction(257, 256)
     assert feedback.sufficient_gain_bound(T5, 257, 26) == e * Fraction(26, 256)
+    assert feedback.admissible_gain(T5) == e                  # revised Prop. 18: stated bound
+    assert feedback.admissible_gain(T5, 257) == e
+    assert feedback.admissible_gain(T5, 257, 26) == e * Fraction(26, 256)
     assert feedback.worst_case_coordinate(T5, e) <= 1
     assert feedback.worst_case_coordinate(T5, e, 257, 257) <= 1
     assert feedback.worst_case_coordinate(T5, e, 257, 26) > 1
 
 
-def test_bound_enforced_for_alphabet():
+def test_bound_enforced_for_modulus():
     e = feedback.max_admissible_gain(T5)
-    ComposedSchedule(T5, I.SEC5_X0, eps=e, alphabet=257, g_modulus=257)
-    with pytest.raises(ValueError):
-        ComposedSchedule(T5, I.SEC5_X0, eps=e, alphabet=257, g_modulus=26)
+    ComposedSchedule(T5, I.SEC5_X0, eps=e, modulus=257)
+    with pytest.raises(ValueError):          # first-submission divisor 26 over GF(257)
+        ComposedSchedule(T5, I.SEC5_X0, eps=e, modulus=257, divisor=26)
 
 
 def test_switching_bound_uses_every_map():
-    eps = feedback.sufficient_gain_bound(T2)     # T2 has the smaller bound
-    assert eps < feedback.sufficient_gain_bound(T1)
+    eps = feedback.admissible_gain(T2)     # T2 has the smaller bound
+    assert eps < feedback.admissible_gain(T1)
     ComposedSchedule((T1, T2), I.EX7_X0, eps=eps)
     with pytest.raises(ValueError):
-        ComposedSchedule((T1, T2), I.EX7_X0, eps=feedback.sufficient_gain_bound(T1))
+        ComposedSchedule((T1, T2), I.EX7_X0, eps=feedback.admissible_gain(T1))
 
 
 def test_invalid_arguments():
@@ -93,7 +96,7 @@ def test_rich_instantiation_round_trip(p, b, maps, M):
     ms = (T, T_alt)[:maps]
     eps = min(feedback.max_admissible_gain(t) for t in ms)
     x0 = [Fraction(rng.randrange(101), 100) for _ in range(b)]
-    sch = ComposedSchedule(ms, x0, horizon=6, eps=eps, g_modulus=p, alphabet=p, adaptive_M=M)
+    sch = ComposedSchedule(ms, x0, horizon=6, eps=eps, modulus=p, adaptive_M=M)
     c = CDHillCipher(higher_dim.random_invertible(b, p, rng), sch,
                      BidiagonalRoundKey(prime_field_quantizers(p)), PowerMapLayer(p))
     msg = [tuple(rng.randrange(p) for _ in range(b)) for _ in range(25)]
@@ -101,11 +104,12 @@ def test_rich_instantiation_round_trip(p, b, maps, M):
     assert c.decrypt_blocks(ct)[0] == msg
 
 
-def test_definition17_over_gf257_leaves_cube():
+def test_regression_first_submission_def17_over_gf257_leaves_cube():
+    """Regression: the first submission's g(c) = c/26 is not admissible over GF(257)."""
     p, b = 257, 5
     T = _coupled(b)
-    sch = ComposedSchedule(T, [Fraction(1, 2)] * b, eps=feedback.max_admissible_gain(T), g_modulus=26,
-                           alphabet=p, enforce_bound=False)
+    sch = ComposedSchedule(T, [Fraction(1, 2)] * b, eps=feedback.max_admissible_gain(T), modulus=p,
+                           divisor=26, enforce_bound=False)
     sch.next_point()
     sch.after_block((p - 1,) * b)
     with pytest.raises(AssertionError, match="Proposition 18"):

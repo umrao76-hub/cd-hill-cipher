@@ -215,6 +215,10 @@ class CDHillCipher:
         self.substitution = substitution
         if substitution is not None and substitution.p != self.m:
             raise ValueError("substitution modulus must equal the cipher modulus")
+        fm = getattr(schedule, "feedback_modulus", None)
+        if fm is not None and fm != self.m:
+            raise ValueError(f"feedback modulus {fm} must equal the cipher modulus {self.m} "
+                             "(revised Prop. 18: g_m(c) = c/m)")
 
     # --- constructors -------------------------------------------------------
     @classmethod

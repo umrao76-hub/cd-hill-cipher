@@ -4,6 +4,12 @@ Nothing in this module is used to compute any result.  The verification
 modules compute every quantity from :mod:`cdhill.paper_inputs` and the
 algorithms, and only afterwards compare with the numbers below.  Each entry
 records where in the manuscript the value appears.
+
+``REPORTED`` transcribes the revised manuscript
+(CD_Hill_cipher_Final_Reviewer_Revised).  ``ORIGINAL_SUBMISSION`` keeps the
+values and claims of the first submission that the revision changed or
+withdrew; they are compared only in "historical" records, so that the
+discrepancies found in the first submission stay documented.
 """
 
 REPORTED = {
@@ -50,15 +56,24 @@ REPORTED = {
     "rem8_factor_Z2": {"loc": "Remark 8", "value": 0.3076},
     "rem8_factor_Z13": {"loc": "Remark 8", "value": 0.9172},
     "rem8_p_singular": {"loc": "Remark 8", "value": 0.718},
+    "rem8_theory_exact6": {"loc": "Remark 8", "value": 0.717864},
+    "rem8_pooled_rate": {"loc": "Remark 8 / Sec. 6.1", "value": 0.7175},
+    "rem8_pooled_counts": {"loc": "Remark 8 / Sec. 6.1", "value": (14350, 20000)},
     # --- Section 6.1 ---
     "kpa_static_recovered": {"loc": "Sec. 6.1", "value": 1000},
     "kpa_K_hat_differs": {"loc": "Sec. 6.1", "value": 1000},
-    "kpa_singular": {"loc": "Sec. 6.1", "value": 732},
-    "kpa_singular_rate": {"loc": "Sec. 6.1", "value": 0.732},
-    "kpa_invertible": {"loc": "Sec. 6.1", "value": 268},
+    "kpa_singular": {"loc": "Sec. 6.1", "value": 698},
+    "kpa_singular_rate": {"loc": "Sec. 6.1", "value": 0.698},
+    "kpa_invertible": {"loc": "Sec. 6.1", "value": 302},
     "kpa_sixth_decrypted": {"loc": "Sec. 6.1", "value": 0},
     "kpa_key_recovered": {"loc": "Sec. 6.1", "value": 0},
-    "kpa_replication_rates": {"loc": "Sec. 6.1", "value": (0.757, 0.702)},
+    "kpa_reseed_within_6": {"loc": "Sec. 6.1", "value": 152},
+    "kpa_noreseed_singular": {"loc": "Sec. 6.1", "value": 694},
+    "kpa_ensemble_seeds": {"loc": "Sec. 6.1", "value": 20},
+    "kpa_pooled_singular": {"loc": "Sec. 6.1 / Abstract", "value": 14350},
+    "kpa_pooled_trials": {"loc": "Sec. 6.1 / Abstract", "value": 20000},
+    "kpa_pooled_rate_pct": {"loc": "Sec. 6.1 / Abstract", "value": 71.75},
+    "kpa_pooled_wilson99_pct": {"loc": "Sec. 6.1", "value": (70.9, 72.6)},
     # --- Section 6.2 ---
     "sec62_R": {"loc": "Sec. 6.2", "value": "0.02"},
     "sec62_N_star": {"loc": "Sec. 6.2", "value": 30},
@@ -67,12 +82,17 @@ REPORTED = {
     "table3_counts": {"loc": "Table 3", "value": {1: 8, 3: 14, 5: 9978}},
     "table3_chi2": {"loc": "Table 3", "value": 1.09e5},
     "table3_log10p_below": {"loc": "Table 3", "value": -300},
-    "freeze_median": {"loc": "Sec. 6.2", "value": 18},
-    "freeze_p90": {"loc": "Sec. 6.2", "value": 46},
-    "freeze_max": {"loc": "Sec. 6.2", "value": 124},
+    "freeze_median": {"loc": "Sec. 6.2", "value": 19},
+    "freeze_p90": {"loc": "Sec. 6.2", "value": 48},
+    "freeze_max": {"loc": "Sec. 6.2", "value": 158},
+    "rem11_rotation_unchanged": {"loc": "Remark 11", "value": "rotation preserves the coordinate sum exactly; "
+                                 "the next contraction iterate is unchanged"},
+    "rem11_exploratory_reject": {"loc": "Remark 11", "value": "exploratory repository tests reject uniformity "
+                                 "for both configurations examined (feedback, switching)"},
     # --- Section 6.3 / 6.5 ---
     "GL4_Z2": {"loc": "Sec. 6.3", "value": 20160},
     "GL4_Z13_approx": {"loc": "Sec. 6.3", "value": 6.10e17},
+    "GL4_Z13_exact": {"loc": "Sec. 6.3", "value": 610296923230525440},
     "GL4_Z26_approx": {"loc": "Sec. 6.3", "value": 1.23e22},
     "GL4_Z26_bits": {"loc": "Sec. 6.3", "value": 73.4},
     "storage_dense_bits": {"loc": "Sec. 6.5", "value": 1616},
@@ -132,14 +152,51 @@ REPORTED = {
     "ex11_d": {"loc": "Example 11", "value": 13},
     "ex11_C1": {"loc": "Example 11", "value": (17, 1, 8, 17)},
     "power_map_phi_counts": {"loc": "Sec. 7.8", "value": {31: 8, 257: 128}},
-    # --- Section 7.10 ---
-    "table5_feedback_composes": {"loc": "Table 5, Def. 17, Prop. 18, Sec. 7.10",
+    # --- Section 7.3 (revised Prop. 18) ---
+    "prop18_general_modulus": {"loc": "Prop. 18 (general modulus)",
+                               "value": "with g_m(c) = c/m and 0 < eps <= 1 - k - max_i b_i, x_{n+1} in [0,1]^d "
+                                        "for every modulus m >= 2 and dimension d (incl. GF(p), m = p)"},
+    # --- Section 7.7 ---
+    "prop27_bound": {"loc": "Prop. 27", "value": "3^d replaces 81 in Prop. 5(a)"},
+    # --- Section 7.8 (revised Prop. 29) ---
+    "prop29_identity": {"loc": "Prop. 29", "value": "admissible e with e = 1 (mod p-1) gives the identity map"},
+    "prop29_nonidentity": {"loc": "Prop. 29", "value": "every other admissible e gives a non-additive map"},
+    "sec78_identity_cases": {"loc": "Sec. 7.8 (Security consequence)",
+                             "value": "Definition 28 can select e = 1 (mod p-1), including when "
+                                      "x_{n,1} < 1/(p-2) or x_{n,1} = 1; the block map is then affine"},
+    # --- Table 5 / Section 7.10 (revised) ---
+    "table5_joint_status": {"loc": "Table 5, Sec. 7.10",
+                            "value": "joint operation of feedback with switching or adaptive re-seeding: "
+                                     "joint tests pending / unverified in the reference implementation"},
+}
+
+
+# First-submission values and claims changed or withdrawn by the revision.
+ORIGINAL_SUBMISSION = {
+    "kpa_singular": {"loc": "Sec. 6.1 (first submission)", "value": 732},
+    "kpa_invertible": {"loc": "Sec. 6.1 (first submission)", "value": 268},
+    "kpa_replication_rates": {"loc": "Sec. 6.1 (first submission)", "value": (0.757, 0.702)},
+    "freeze_median": {"loc": "Sec. 6.2 (first submission)", "value": 18},
+    "freeze_p90": {"loc": "Sec. 6.2 (first submission)", "value": 46},
+    "freeze_max": {"loc": "Sec. 6.2 (first submission)", "value": 124},
+    "sec78_claim": {"loc": "Sec. 7.8 (first submission)",
+                    "value": "the layer removes per-block linearity (every block nonlinear)"},
+    "def17_g": {"loc": "Def. 17 / Prop. 18 (first submission)", "value": "g(c) = c/26 for every cipher modulus"},
+    "table5_feedback_composes": {"loc": "Table 5, Sec. 7.10 (first submission)",
                                  "value": "7.3 composes with All (including 7.2: the GF(257) instantiation)"},
 }
 
 
 def rep(key: str):
     return REPORTED[key]["value"]
+
+
+def orig(key: str):
+    return ORIGINAL_SUBMISSION[key]["value"]
+
+
+def orig_loc(key: str) -> str:
+    return ORIGINAL_SUBMISSION[key]["loc"]
 
 
 def loc(key: str) -> str:

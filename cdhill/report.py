@@ -14,7 +14,11 @@ FAIL         A mathematical claim is contradicted by computation (e.g. a
              decryption does not recover the plaintext, a proposition's
              conclusion is violated by an exact counterexample).
 INFO         A computed quantity reported for transparency with no manuscript
-             counterpart.
+             counterpart.  Records of kind "historical" also carry status INFO:
+             they compare a value or claim of the *first submission* that the
+             revised manuscript changed or withdrew, and state what the verdict
+             was.  They keep the first-submission discrepancies documented
+             without counting them against the revised manuscript.
 """
 
 from __future__ import annotations
@@ -50,7 +54,7 @@ class Check:
     module: str
     location: str
     description: str
-    kind: str                 # exact | numeric | statistical | property | info
+    kind: str                 # exact | numeric | statistical | property | info | historical
     reported: Any
     computed: Any
     status: str
@@ -132,6 +136,16 @@ class Recorder:
         c = Check(cid, self.module, location, description, "property", reported, computed,
                   PASS if ok else DISCREPANCY, criterion, "" if ok else explanation,
                   "" if ok else recommendation)
+        self.checks.append(c)
+        return c
+
+    def historical(self, cid: str, description: str, reported, computed, verdict: str, *,
+                   location: str, criterion: str, explanation: str, resolution: str) -> Check:
+        """A first-submission value or claim that the revision changed or
+        withdrew.  ``verdict`` is what the check gave against the first
+        submission (PASS or DISCREPANCY); the record itself has status INFO."""
+        c = Check(cid, self.module, location, f"[first submission, verdict {verdict}] {description}",
+                  "historical", reported, computed, INFO, criterion, explanation, resolution)
         self.checks.append(c)
         return c
 
@@ -254,12 +268,13 @@ def markdown_report(checks: list[Check], meta: dict) -> str:
 
 def discrepancy_report(checks: list[Check], meta: dict) -> str:
     bad = [c for c in checks if c.status in (DISCREPANCY, FAIL)]
+    hist = [c for c in checks if c.kind == "historical"]
     out = ["# Discrepancies and recommended manuscript corrections", "",
            "Generated automatically by `verify_cd_hill.py` from the checks whose status is "
-           "DISCREPANCY or FAIL.", ""]
+           "DISCREPANCY or FAIL against the revised manuscript, followed by the historical record "
+           "of the first submission.", ""]
     if not bad:
-        out.append("No discrepancies or failures were found.")
-        return "\n".join(out) + "\n"
+        out.append("No discrepancies or failures were found against the revised manuscript.")
     for c in bad:
         out += [f"## {c.status}: `{c.id}` ({c.location})", "",
                 f"**Claim checked.** {c.description}", "",
@@ -268,4 +283,17 @@ def discrepancy_report(checks: list[Check], meta: dict) -> str:
                 f"- **Criterion:** {c.criterion}", "",
                 f"**Possible explanation.** {c.explanation or '(none recorded)'}", "",
                 f"**Recommended correction.** {c.recommendation or '(none recorded)'}", ""]
+    if hist:
+        out += ["", "# Historical record: first submission", "",
+                "Values and claims of the first submission that the revised manuscript changed or "
+                "withdrew, re-checked against the current implementation. These records have status "
+                "INFO; the verdict they had against the first submission is kept in the description.", ""]
+        for c in hist:
+            out += [f"## `{c.id}` ({c.location})", "",
+                    f"**Claim checked.** {c.description}", "",
+                    f"- **First submission:** `{json.dumps(jsonable(c.reported), ensure_ascii=False)}`",
+                    f"- **Computed:** `{json.dumps(jsonable(c.computed), ensure_ascii=False)}`",
+                    f"- **Criterion:** {c.criterion}", "",
+                    f"**Finding.** {c.explanation}", "",
+                    f"**Resolution in the revised manuscript.** {c.recommendation}", ""]
     return "\n".join(out) + "\n"

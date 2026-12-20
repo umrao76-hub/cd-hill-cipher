@@ -90,3 +90,15 @@ def verify_proposition13(A: FracMat, max_n: int = 6) -> dict:
                         padding_violations.append((n, i, j))
     return {"class": classify(A), "positive_diagonal": pos_diag, "checked_up_to": max_n,
             "walk_mismatches": mismatches, "padding_violations": padding_violations}
+
+
+def random_fully_coupled(rng, b: int) -> AffineContraction:
+    """Random fully coupled contraction (every A_ij > 0) on a 1/1000 grid:
+    A_ij in {0.010, ..., 0.700/b}, so row sums are at most 0.705, and
+    b_i <= 0.6 (1 - k).  Lemma 2 holds and 1 - k - max_i b_i > 0."""
+    hi = 700 // b
+    A = [[Fraction(rng.randrange(10, hi + 1), 1000) for _ in range(b)] for _ in range(b)]
+    k = max(sum(row) for row in A)
+    bmax = int(600 * (1 - k))
+    bb = [Fraction(rng.randrange(0, bmax + 1), 1000) for _ in range(b)]
+    return AffineContraction(A, bb)

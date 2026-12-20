@@ -33,12 +33,12 @@ tuned to make a result match.
 6. **Degenerate horizons.** If R = ‖x₁ − x₀‖∞ = 0 (x₀ is the fixed point) or
    N* < 1, the operational horizon is max(1, N*), i.e. re-seed after every
    block. This affects none of the manuscript's examples.
-7. **Re-seeding during the KPA experiment.** Section 6.1 does not say whether
-   re-seeding was active during the six enciphered blocks. Following
-   Algorithm 1, the main run re-seeds every max(1, N*) blocks; this happens
-   inside the six blocks in 152 of 1000 trials. A sensitivity run without
-   re-seeding, on the same random stream, is reported alongside it and gives
-   694 singular K̂ instead of 698, with every structural claim unchanged.
+7. **Re-seeding during the KPA experiment.** As the revised Section 6.1
+   states, re-seeding follows Algorithm 1: the main run re-seeds every
+   max(1, N*) blocks, which happens inside the six blocks in 152 of 1000 trials
+   (checked exactly, `kpa.reseed_within_6`). The sensitivity run without
+   re-seeding, on the same random stream, gives 694 singular K̂ instead of 698,
+   with every structural claim unchanged (`kpa.no_reseed_singular`).
 
 ## Random sampling (Sections 6.1 and 6.2)
 
@@ -49,7 +49,14 @@ tuned to make a result match.
    far below the cell widths 1/12 and 1/26.
 9. **K uniform on GL₄(Z₂₆)** by rejection sampling of uniform matrices, as stated.
 10. **Plaintexts.** P₀..P₄ are redrawn together until ΔP is invertible mod 26;
-    P₅ is drawn independently and unconditioned.
+    P₅ is drawn independently and unconditioned. The revised Section 6.1 says
+    "six random plaintext blocks P₀, …, P₅ were drawn, conditioned on
+    ΔP ∈ GL₄(Z₂₆)"; because ΔP involves only P₀..P₄, the two descriptions give
+    the same distribution. (They consume the random stream differently, so the
+    seeded counts refer to this implementation's draw order: K, (a, b, x₀),
+    static v, P₀..P₄ with rejection, P₅.) The KPA uses this repository's exact
+    integer arithmetic; SymPy is used only for the symbolic proof of
+    Proposition 26.
 11. **Static affine cipher.** Its shift v is drawn uniformly from Z₂₆⁴; it uses
     the same K as the CD-Hill trial.
 12. **Decryption check.** "Decrypted the sixth block correctly" means
@@ -75,8 +82,11 @@ tuned to make a result match.
     x₁ = (0.10, 0.15, 0.05, 0.20) without restating the contraction. The
     Example 4 contraction (A = J/10, b = x₁, x₀ = 0) is used. Any contraction
     with x₀ = 0 and b = x₁ gives the same x₁.
-17. **Feedback (Def. 17).** x₁ = T(x₀) (there is no C₀); x_{n+1} = T(x_n) + εC_n/26.
-    The admissibility condition 0 < ε ≤ 1 − k − max bᵢ is enforced.
+17. **Feedback (Def. 17, revised Prop. 18).** x₁ = T(x₀) (there is no C₀);
+    x_{n+1} = T(x_n) + ε g_m(C_n) with g_m(c) = c/m, where m is the cipher modulus
+    (26 for Z₂₆, p for GF(p)) and cᵢ the canonical representatives 0 ≤ cᵢ ≤ m − 1.
+    The admissibility condition 0 < ε ≤ 1 − k − max bᵢ is enforced for every m;
+    a feedback schedule whose modulus differs from the cipher's is refused.
 18. **Adaptive re-seeding (Def. 22), timing.** Block n is enciphered with the key
     from x_n; τ_n is then evaluated on x_n and, if it is 0, block n+1 uses
     T(rotate(x_n)). Under this reading, the "new round-key material D₁′" of
@@ -94,13 +104,17 @@ tuned to make a result match.
     horizon N* decide whether to rotate. With a single extension enabled the
     schedule reproduces the stand-alone one exactly. Under switching, ε must
     satisfy the Proposition 18 bound for *both* maps.
-23. **Feedback over GF(p).** Definition 17 fixes g(c) = c/26, which is not
-    admissible over GF(p) for p > 27 (see D3 in
-    [MANUSCRIPT_CORRECTIONS.md](MANUSCRIPT_CORRECTIONS.md)). The Section 7.10
-    instantiation in this repository uses g(c) = c/p; the module
-    `verification/v10_composition.py` reports both rules.
-24. **Section 7.10 random instances.** b = 5, p = 257; every A_ij drawn from
-    {0.010, …, 0.140} (fully coupled, row sums ≤ 0.705), b_i ≤ 0.6(1 − k);
-    ε = min over the maps of 1 − k − max bᵢ; horizon N* from the first map with
-    δ_φ = 1/(p − 1); M = 3; full-matrix round keys over GF(257) and the power
-    map.
+23. **First-submission feedback rule.** The first submission used g(c) = c/26
+    for every modulus, which is not admissible over GF(p) for p > 27. It is kept
+    only as an explicit override (`divisor=26`, `enforce_bound=False`) for the
+    regression test and the historical record `hist.table5_feedback_gfp`.
+24. **Joint-correctness tests (repository only).** b = 5, p = 257; every A_ij
+    drawn from {0.010, …, 0.140} (fully coupled, row sums ≤ 0.705), bᵢ ≤ 0.6(1 − k);
+    common gain ε = min over the maps of 1 − k − max bᵢ; horizon N* from the first
+    map with δ_φ = 1/(p − 1); M = 3; full-matrix round keys over GF(257) and the
+    power map. The revised manuscript lists joint operation as pending; these
+    tests establish correctness only.
+25. **Power map (revised Prop. 29).** "Admissible" exponents are the e reachable
+    by Definition 28, 1 ≤ e ≤ p with gcd(e, p − 1) = 1. The identity/non-identity
+    classification is checked exhaustively over GF(p) for p ∈ {3, 5, 7, 11, 13,
+    31, 257}.

@@ -2,10 +2,12 @@
 
 Pre-declared statistical criteria (fixed before running the ensemble):
 
-* A count reported by the manuscript for a 1000-trial run is "statistically
-  consistent" if an exact two-sided binomial test of that count against the
-  pooled singularity rate of our independent replication ensemble gives
-  p >= 0.01.
+* The revised manuscript reports the seed-1 counts, the no-re-seeding
+  sensitivity count, the re-seeding count and the pooled 20-seed results of
+  this reference implementation; they are compared exactly (full mode).
+* The first submission's counts (732, 75.7%, 70.2%) are kept as historical
+  records: a count is "statistically consistent" if an exact two-sided
+  binomial test against the pooled rate gives p >= 0.01.
 * Remark 8's heuristic value (1 - |GL4(Z26)|/26^16) is "consistent" with the
   experiment if the pooled ensemble count passes the same test against it.
 * Structural claims (static recovery 1000/1000, K_hat != K in every trial, no
@@ -16,12 +18,13 @@ from __future__ import annotations
 
 import random
 import time
+from fractions import Fraction
 
 from cdhill import modular as mz
 from cdhill import paper_inputs as I
 from cdhill.keyspace import singular_probability_z26
 from cdhill.kpa import run_experiment, summarize, trial_rows
-from cdhill.reported import rep
+from cdhill.reported import orig, orig_loc, rep
 from cdhill.report import Recorder, write_csv, write_json
 from cdhill.stats import binomial_two_sided_p, wilson_interval
 
@@ -78,41 +81,57 @@ def run(ctx: Context):
            S["identity10_holds"] == trials and all(e["identity10_holds"] == e["trials"] for e in ens),
            {"main": S["identity10_holds"], "ensemble_trials": pooled_n}, location="Prop. 7(b)")
 
-    # --- singularity rate ------------------------------------------------------
-    rep_count = rep("kpa_singular")
-    p_rep = binomial_two_sided_p(rep_count, trials, p_pool)
-    r.statistical(
-        "kpa.singular_count",
-        "Number of singular K_hat in 1000 trials (manuscript seed 1 vs our replication ensemble)",
-        {"this_run_seed1": S["cd_singular"], "this_run_invertible": S["cd_invertible"],
-         "ensemble_pooled_rate": round(p_pool, 4), "binomial_p_of_reported_count": round(p_rep, 4)},
-        p_rep >= ALPHA, f"exact two-sided binomial test of the reported count against the pooled "
-        f"ensemble rate ({pooled_n} trials, seeds {seeds[0]}-{seeds[-1]}): p >= {ALPHA}",
-        key="kpa_singular",
-        explanation="The manuscript's run used an unpublished script and random stream, so the exact "
-                    "count cannot be reproduced; the reported count is unusually far from the pooled "
-                    "rate of the independent replications.",
-        recommendation="Report the singularity rate with a confidence interval, publish the exact "
-                       "script and seed, and state whether re-seeding was active within the six blocks.")
+    # --- revised manuscript: seed-1 counts and the documented protocol -------
+    # The revised Sec. 6.1 reports the output of this reference implementation
+    # ("These counts refer to the public reference implementation"), so the
+    # counts are compared exactly.  This confirms that the manuscript reports
+    # what the documented protocol produces; it is not an independent replication.
+    r.exact("kpa.singular_count", "Seed 1: number of singular K_hat in 1000 trials", S["cd_singular"],
+            key="kpa_singular",
+            explanation="The seed-1 count of the documented protocol differs from the manuscript.",
+            recommendation="Re-run verify_cd_hill.py and copy the seed-1 count from results/kpa/kpa_summary.json.")
+    r.exact("kpa.invertible_count", "Seed 1: number of invertible K_hat", S["cd_invertible"], key="kpa_invertible")
+    r.exact("kpa.singular_rate", "Seed 1: singular fraction", round(S["cd_singular"] / trials, 3),
+            key="kpa_singular_rate")
+    r.exact("kpa.reseed_within_6", "Seed 1: trials in which Algorithm 1 re-seeds within the six blocks",
+            S["reseed_within_6"], key="kpa_reseed_within_6")
+    r.exact("kpa.no_reseed_singular", "Sensitivity run without re-seeding: singular K_hat",
+            S_nr["cd_singular"], key="kpa_noreseed_singular")
+    rows = trial_rows(main)
+    proto = {
+        "K invertible mod 26 in every trial": all(mz.is_unit(t.det_K, 26) for t in main),
+        "k = max a_i in [0.3, 0.95]": all(0.3 <= float(Fraction(t.k)) <= 0.95 for t in main),
+        "horizon = max(1, N*) (Algorithm 1)": all(t.horizon_used == max(1, t.N_star) for t in main),
+        "re-seed within six blocks iff horizon <= 5": all(t.reseed_within_6 == (t.horizon_used <= 5) for t in main),
+        "trial records written": len(rows) == trials,
+    }
+    r.prop("kpa.protocol", "Trials follow the protocol documented in Sec. 6.1 and docs/MATHEMATICAL_ASSUMPTIONS.md "
+           "(K uniform on GL4(Z26) by rejection; diagonal a_i ~ U(0.3, 0.95), k = max a_i; re-seeding per "
+           "Algorithm 1)", all(proto.values()), proto, location="Sec. 6.1")
+
+    # --- pooled ensemble (20 seeds x 1000 trials) ----------------------------
+    w_lo, w_hi = wilson_interval(pooled_sing, pooled_n)
+    if ctx.quick:
+        r.info("kpa.pooled", "Pooled ensemble (quick mode: 5 seeds; the manuscript's 20-seed values are "
+               "compared in full mode only)", {"singular": pooled_sing, "trials": pooled_n,
+                                               "rate": round(p_pool, 4)}, location="Sec. 6.1")
+    else:
+        r.exact("kpa.ensemble_seeds", "Number of independent seeds in the pooled experiment", len(seeds),
+                key="kpa_ensemble_seeds")
+        r.exact("kpa.pooled_singular", "Pooled singular count", pooled_sing, key="kpa_pooled_singular")
+        r.exact("kpa.pooled_trials", "Pooled number of trials", pooled_n, key="kpa_pooled_trials")
+        r.exact("kpa.pooled_rate", "Pooled singular rate (percent, 2 decimals)", round(100 * p_pool, 2),
+                key="kpa_pooled_rate_pct")
+        r.exact("kpa.pooled_wilson99", "99% Wilson interval of the pooled rate (percent, 1 decimal)",
+                (round(100 * w_lo, 1), round(100 * w_hi, 1)), key="kpa_pooled_wilson99_pct")
+        r.exact("rem8.pooled_counts", "Remark 8: pooled counts quoted", (pooled_sing, pooled_n),
+                key="rem8_pooled_counts")
+        r.numeric("rem8.pooled_rate", "Remark 8: pooled rate quoted", p_pool, key="rem8_pooled_rate", abs_tol=5e-5)
     p_s1 = binomial_two_sided_p(S["cd_singular"], trials, float(theory))
-    r.info("kpa.seed1_vs_theory", "This repository's seed-1 run vs the Remark 8 prediction",
-           {"singular": S["cd_singular"], "rate": S["cd_singular_rate"], "theory": round(float(theory), 5),
-            "binomial_p": round(p_s1, 4)}, location="Sec. 6.1")
-    for i, rate in enumerate(rep("kpa_replication_rates")):
-        cnt = round(rate * trials)
-        p_r = binomial_two_sided_p(cnt, trials, p_pool)
-        r.statistical(
-            f"kpa.replication_rate_{i + 1}",
-            f"Manuscript's independent re-implementation rate {rate:.1%} vs our ensemble",
-            {"ensemble_pooled_rate": round(p_pool, 4), "binomial_p": round(p_r, 4),
-             "ensemble_min_rate": min(e["cd_singular_rate"] for e in ens),
-             "ensemble_max_rate": max(e["cd_singular_rate"] for e in ens)},
-            p_r >= ALPHA, f"exact two-sided binomial test against the pooled ensemble rate: p >= {ALPHA}",
-            reported=rate, location="Sec. 6.1",
-            explanation="A 1000-trial rate this far from the pooled rate has binomial probability below "
-                        "1%; it may come from a different sampling protocol or be an unusual sample.",
-            recommendation="Give the seeds and protocol of the independent re-implementation, or report "
-                           "the pooled rate with its confidence interval instead of single-run values.")
+    r.statistical("kpa.seed1_vs_theory", "Seed-1 singular count is consistent with Remark 8's random-matrix value",
+                  {"singular": S["cd_singular"], "theory": round(float(theory), 6), "binomial_p": round(p_s1, 4)},
+                  p_s1 >= ALPHA, f"exact two-sided binomial test against 1-|GL4(Z26)|/26^16: p >= {ALPHA}",
+                  reported="consistent with Remark 8", location="Sec. 6.1")
     p_th = binomial_two_sided_p(pooled_sing, pooled_n, float(theory))
     r.statistical("kpa.remark8_agreement",
                   "Pooled ensemble singularity rate agrees with Remark 8's random-matrix value",
@@ -124,14 +143,42 @@ def run(ctx: Context):
                               "approximately true; the measured rate differs significantly from it.",
                   recommendation="Present 0.718 as a heuristic approximation and report the measured rate "
                                  "with a confidence interval.")
-    r.info("kpa.diagnostics", "Extra diagnostics (seed 1): round-matrix recovery, re-seeds within the six "
-           "blocks, trials whose six round keys were all equal",
-           {"K_hat_equals_a_round_matrix": S["cd_round_matrix_recovered"],
-            "reseed_within_6_blocks": S["reseed_within_6"], "all_six_round_keys_equal": S["all_round_keys_equal"]},
-           location="Sec. 6.1")
-    r.info("kpa.no_reseed_sensitivity", "Sensitivity variant without re-seeding (same random stream)",
-           {"singular": S_nr["cd_singular"], "sixth_block_decrypted": S_nr["cd_sixth_block_decrypted"],
+    r.info("kpa.diagnostics", "Extra diagnostics (seed 1): round-matrix recovery, trials whose six round "
+           "keys were all equal", {"K_hat_equals_a_round_matrix": S["cd_round_matrix_recovered"],
+                                    "all_six_round_keys_equal": S["all_round_keys_equal"]}, location="Sec. 6.1")
+    r.info("kpa.no_reseed_structural", "Sensitivity variant without re-seeding: structural outcomes",
+           {"sixth_block_decrypted": S_nr["cd_sixth_block_decrypted"],
             "K_hat_equals_K": S_nr["cd_K_hat_equals_K"]}, location="Sec. 6.1")
+
+    # --- historical: first-submission values (withdrawn in the revision) -----
+    for key, comp in (("kpa_singular", S["cd_singular"]),):
+        cnt = orig(key)
+        p_o = binomial_two_sided_p(cnt, trials, p_pool)
+        r.historical("hist.kpa_singular_732", f"Singular K_hat = {cnt} of 1000 (unpublished script)", cnt,
+                     {"seed1_this_implementation": comp, "pooled_rate": round(p_pool, 4),
+                      "binomial_p": round(p_o, 4)}, "PASS" if p_o >= ALPHA else "DISCREPANCY",
+                     location=orig_loc(key),
+                     criterion=f"exact two-sided binomial test against the pooled rate: p >= {ALPHA}",
+                     explanation="Statistically consistent with the pooled rate but not reproducible: the "
+                                 "first submission's script and random stream were unpublished.",
+                     resolution="Replaced by the reference implementation's seed-1 counts 698 / 302.")
+    for i, rate in enumerate(orig("kpa_replication_rates")):
+        cnt = round(rate * trials)
+        p_r = binomial_two_sided_p(cnt, trials, p_pool)
+        verdict = "PASS" if p_r >= ALPHA else "DISCREPANCY"
+        r.historical(f"hist.kpa_replication_rate_{i + 1}",
+                     f"Independent re-implementation singularity rate {rate:.1%}", rate,
+                     {"pooled_rate": round(p_pool, 4), "binomial_p": round(p_r, 4),
+                      "ensemble_min_rate": min(e["cd_singular_rate"] for e in ens),
+                      "ensemble_max_rate": max(e["cd_singular_rate"] for e in ens)}, verdict,
+                     location=orig_loc("kpa_replication_rates"),
+                     criterion=f"exact two-sided binomial test against the pooled rate: p >= {ALPHA}",
+                     explanation=("Inconsistent with the pooled rate (binomial probability below 1%); "
+                                  "the re-implementation's protocol and seeds were not documented."
+                                  if verdict == "DISCREPANCY" else
+                                  "Consistent with the pooled rate, but undocumented seeds and protocol."),
+                     resolution="Withdrawn; the revision reports the pooled rate 71.75% over 20 000 trials "
+                                "with its 99% Wilson interval.")
 
     # --- Remark 8: Monte Carlo of uniformly random matrices ------------------
     rng = random.Random(20263)

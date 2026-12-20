@@ -2,7 +2,9 @@
 
 Reference implementation and reproducibility package for the manuscript
 *"A contraction-driven dynamic Hill cipher with modular extensions"* by
-U. R. Ramachandruni, S. Veladi, V. Bonuga and T. Thota.
+U. R. Ramachandruni, S. Veladi, V. Bonuga and T. Thota. The comparisons follow
+the revised manuscript (CD_Hill_cipher_Final_Reviewer_Revised); values the first
+submission reported differently are kept as a historical record.
 
 The CD-Hill cipher is a Hill cipher whose per-block key comes from iterating an
 affine Banach contraction on the cube [0,1]⁴. The trajectory is quantised into
@@ -18,7 +20,7 @@ This repository contains:
 - **`verify_cd_hill.py`**: the master script. It recomputes every number in the
   manuscript, compares each with the reported value and writes PASS / FAIL /
   DISCREPANCY reports, data files and figures.
-- **`tests/`**: 131 pytest unit tests.
+- **`tests/`**: 170 pytest unit tests.
 - **`results/`**: the committed output of a full run. Re-running the script
   regenerates it byte for byte; see [Reproducibility](#reproducibility).
 
@@ -51,28 +53,38 @@ To reproduce with the exact package versions used for the committed results, run
 
 ## Results at a glance (full mode)
 
-**192 checks: 171 PASS, 3 DISCREPANCY, 0 FAIL, 18 INFO.** The authoritative list is
+**221 checks: 195 PASS, 0 DISCREPANCY, 0 FAIL, 26 INFO.** The authoritative list is
 [results/verification_report.md](results/verification_report.md).
 
-| Manuscript item | Outcome |
+| Manuscript item (revised) | Outcome |
 |---|---|
 | Base key, K⁻¹, Section 5 trajectory, N* = 3 | PASS (exact) |
 | Table 1 (15 horizons), Table 2 (round keys) | PASS (exact; independent 60-digit mpmath check) |
 | Examples 1–11 (all intermediate values, ciphertexts, decryptions) | PASS (exact) |
 | Remark 6 (η values, freezing at block 6) | PASS (exact) |
 | Table 3 counts 8 / 14 / 9978, χ² ≈ 1.09×10⁵, p < 10⁻³⁰⁰ | PASS (exact counts; log₁₀ p = −23 752) |
-| KPA: static recovery 1000/1000; CD-Hill K̂ ≠ K, 0 decryptions, 0 key recoveries | PASS (exact) |
-| KPA: 732 singular K̂ (73.2%) | PASS (statistically consistent; our seed 1 gives 698, pooled rate over 20 000 trials is 0.7175) |
-| Remark 8: singular probability 0.718 | PASS (exact 0.71786; pooled experiment 0.7175, binomial p = 0.91) |
-| KPA re-implementation rates 75.7% / 70.2% | **DISCREPANCY** for 75.7% (binomial p = 0.0055 vs pooled rate); PASS for 70.2% |
-| Freezing median 18, 90th percentile 46, maximum 124 | PASS (statistically consistent with 20 replication seeds) |
-| Keyspace (20160, 6.10×10¹⁷, 1.23×10²², 73.4 bits, 2^79.2), storage | PASS (exact) |
-| Propositions 3, 4, 5, 7, 13, 15, 18, 20, 24, 26, 27, 29; Lemmas 2, 10 | PASS (property checks; Prop. 26 proved symbolically) |
-| Sec. 7.8: "the layer removes per-block linearity" | **DISCREPANCY**: exponent e_n ≡ 1 (identity map) when x_{n,1} < 1/(p−2) or x_{n,1} = 1 |
-| Sec. 7.10 richest instantiation over GF(257), both variants (7.4 or 7.5) | PASS with g(c) = c/p (exact round trips, iterates stay in X) |
-| Table 5: feedback (7.3) composes with GF(p) (7.2) under Definition 17 | **DISCREPANCY**: g(c) = c/26 breaks Prop. 18 over GF(257); every instance leaves the cube |
+| Sec. 6.1 KPA, seed 1: static recovery 1000/1000; K̂ ≠ K; 698 singular / 302 invertible; 0 decryptions; 0 key recoveries; 152 re-seeds within six blocks; 694 singular without re-seeding | PASS (exact) |
+| Sec. 6.1 pooled: 14 350 / 20 000 = 71.75%, 99% Wilson 70.9–72.6% | PASS (exact; binomial agreement with Remark 8's 0.717864, p = 0.91) |
+| Sec. 6.2 freezing, seed 2: median 19, 90th percentile 48, maximum 158 | PASS (exact); Prop. 5(b) bound never violated in 21 000 instances |
+| Remark 11: rotation leaves A = cJ trajectories unchanged; feedback and switching streams reject uniformity | PASS |
+| Keyspace (20160, exact \|GL₄(Z₁₃)\| = 610296923230525440, 1.23×10²², 73.4 bits, 2^79.2), storage | PASS (exact) |
+| Revised Prop. 18: g_m(c) = c/m keeps the state in [0,1]^d for every modulus | PASS (m ∈ {26, 3, 29, 31, 37, 257}, d ∈ {2, 3, 4, 5, 8}; bound, adversarial runs, round trips) |
+| Revised Prop. 29 / Sec. 7.8: identity exactly when e ≡ 1 (mod p−1), i.e. x_{n,1} < 1/(p−2) or x_{n,1} = 1; otherwise non-additive | PASS (exhaustive over GF(p), p ≤ 257; correct decryption in both kinds of block) |
+| Prop. 27: 3^d bound | PASS |
+| Propositions 3, 4, 5, 7, 13, 15, 20, 24, 26; Lemmas 2, 10 | PASS (property checks; Prop. 26 proved symbolically) |
 
-Each discrepancy, with a possible explanation and a recommended correction, is in
+First-submission discrepancies, kept as historical records (status INFO,
+`hist.*`): the 75.7% re-implementation rate (binomial p = 0.0055 against the
+pooled rate), the claim that the power map makes every block nonlinear, and
+feedback composability over GF(257) under g(c) = c/26. The revision withdrew or
+corrected each of them. The unreproducible but statistically consistent values
+732 / 268 and 18 / 46 / 124 were replaced by this implementation's seeded output.
+
+**Not resolved, and not claimed to be:** the monotone key-stream limitation
+(Lemma 10, Table 3) is retained as an acknowledged research limitation; see
+[docs/SECURITY_SCOPE.md](docs/SECURITY_SCOPE.md).
+
+Each discrepancy (current or historical), with an explanation and a recommended or applied correction, is in
 [results/discrepancies.md](results/discrepancies.md) (generated) and
 [docs/MANUSCRIPT_CORRECTIONS.md](docs/MANUSCRIPT_CORRECTIONS.md) (written analysis,
 which also covers the reviewer's observations).
@@ -125,7 +137,7 @@ The eight extensions map to modules as follows:
 | 7.6 | Full-matrix round keys | `cdhill/extensions/full_matrix.py` + `cipher.BidiagonalRoundKey` |
 | 7.7 | Higher-dimensional (b×b) | `cdhill/extensions/higher_dim.py` (the core cipher works for any b) |
 | 7.8 | Power-map substitution | `cdhill/extensions/power_map.py` + `cipher.PowerMapLayer` |
-| 7.10 | Composition (Table 5) | `cdhill/extensions/composed.py` (`ComposedSchedule`) + `verification/v10_composition.py` |
+| 7.10 | Composition (Table 5) | `cdhill/extensions/composed.py` (`ComposedSchedule`) + `verification/v10_composition.py`: joint *correctness* tests only (the manuscript lists joint operation as pending) |
 
 ## Using the library
 
@@ -162,10 +174,11 @@ not 1/10. Pass strings or `Fraction`s.
 - **No hard-coded outputs.** Every computed value comes from running the
   algorithms on the inputs in `cdhill/paper_inputs.py`. The manuscript's numbers
   in `cdhill/reported.py` are read only by the comparison functions.
-- **Manuscript seeds.** The manuscript states seeds 1 (KPA) and 2 (freezing), but
-  its script and random-draw order are not published. Its exact trial-level
-  counts therefore cannot be reproduced, and the stochastic claims are compared
-  statistically using criteria fixed in advance (see
+- **Seeded experiments.** The revised manuscript reports the seeded output of
+  this implementation (seed 1 for the KPA, seed 2 for freezing, 20 further
+  seeds for the pooled rate), so those numbers are compared exactly. An exact
+  match confirms the documented protocol, not an independent replication; the
+  binomial tests against Remark 8 supply the statistical evidence (see
   [docs/VERIFICATION_PROTOCOL.md](docs/VERIFICATION_PROTOCOL.md)).
 
 Tested with Python 3.14.2 on Windows 11; requires Python ≥ 3.10. Dependency

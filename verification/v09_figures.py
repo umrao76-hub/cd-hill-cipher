@@ -15,7 +15,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
 from cdhill.quantizers import UNITS_26  # noqa: E402
-from cdhill.reported import rep  # noqa: E402
+from cdhill.reported import orig, rep  # noqa: E402
 
 from .common import Context  # noqa: E402
 
@@ -141,18 +141,23 @@ def fig_singularity(ctx: Context) -> list[str]:
             label=f"this repository, replication seeds (n={len(ens)})")
     ax.plot([0], [k["main"]["cd_singular_rate"]], "D", color=AQUA, markersize=6,
             label="this repository, seed 1")
-    rep_rates = [rep("kpa_singular_rate")] + list(rep("kpa_replication_rates"))
-    ax.plot([len(ens) + 1.5] * 3, rep_rates, "s", color=ORANGE, markersize=6, label="manuscript (seed 1 and two re-runs)")
-    for v in rep_rates:
-        ax.text(len(ens) + 2.0, v, f"{v:.3f}", fontsize=7, color=TEXT, va="center")
+    ax.plot([0], [rep("kpa_singular_rate")], "s", color=ORANGE, markersize=9, fillstyle="none", markeredgewidth=1.5,
+            label="revised manuscript, seed 1 (0.698)")
+    old = [orig("kpa_singular") / 1000] + list(orig("kpa_replication_rates"))
+    ax.plot([len(ens) + 1.5] * 3, old, "o", color=TEXT2, markersize=6, fillstyle="none",
+            label="first submission (withdrawn): 0.732, 0.757, 0.702")
+    for v in old:
+        ax.text(len(ens) + 2.0, v, f"{v:.3f}", fontsize=7, color=TEXT2, va="center")
     ax.axhline(k["pooled"], color=BLUE, linewidth=1)
-    ax.text(len(ens) + 0.6, k["pooled"] + 0.0015, f"pooled {k['pooled']:.3f}", fontsize=7, color=TEXT,
-            va="bottom", ha="right")
+    ax.text(len(ens) + 0.6, k["pooled"] + 0.0015, f"pooled {k['pooled']:.4f} (manuscript {rep('rem8_pooled_rate')})",
+            fontsize=7, color=TEXT, va="bottom", ha="right")
     ax.set_xlim(-1, len(ens) + 7.5)
     ax.set_xticks([])
     ax.set_ylabel("fraction of trials with singular K̂ (mod 26)")
     ax.set_title("Linear KPA: singularity rate of the recovered matrix (1000 trials per run)", loc="left")
-    ax.legend(loc="lower left", fontsize=7)
+    lo, hi = ax.get_ylim()
+    ax.set_ylim(lo, hi + 0.012)
+    ax.legend(loc="upper left", fontsize=7, ncol=2, frameon=False)
     fig.tight_layout()
     return _save(fig, ctx, "fig3_singularity_rates")
 
@@ -172,9 +177,10 @@ def fig_freezing(ctx: Context) -> list[str]:
     ax.text(s["p90"], ymax * 0.97, f" 90th pct {s['p90']:g}", fontsize=7, color=TEXT, va="top", ha="left")
     ax.plot([rep("freeze_median"), rep("freeze_p90"), rep("freeze_max")], [0, 0, 0], linestyle="none",
             marker="^", color=ORANGE, markersize=7, clip_on=False,
-            label=f"manuscript: median {rep('freeze_median')}, 90th {rep('freeze_p90')}, max {rep('freeze_max')}")
-    ax.plot([s["max"]], [0], linestyle="none", marker="v", color=AQUA, markersize=7, clip_on=False,
-            label=f"this run: maximum {s['max']}")
+            label=f"revised manuscript: median {rep('freeze_median')}, 90th {rep('freeze_p90')}, max {rep('freeze_max')}")
+    ax.plot([orig("freeze_median"), orig("freeze_p90"), orig("freeze_max")], [0, 0, 0], linestyle="none",
+            marker="v", color=TEXT2, markersize=7, fillstyle="none", clip_on=False,
+            label=f"first submission (withdrawn): {orig('freeze_median')}, {orig('freeze_p90')}, {orig('freeze_max')}")
     ax.legend(loc="center right", fontsize=7)
     ax.set_xlabel("freezing block F (key constant from block F on)")
     ax.set_ylabel("instances (seed 2, n = 1000)")

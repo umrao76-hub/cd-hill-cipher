@@ -71,9 +71,12 @@ def run(ctx: Context):
     # rotation is exactly ineffective for A = c J (A x depends only on sum(x))
     full_rs = key_material_stream(T, I.SEC62_X0, 300, 30)
     full_nr = key_material_stream(T, I.SEC62_X0, 300, None)
-    r.info("rem11.rotation_no_effect", "For A = (0.95/4) J the rotation re-seed leaves the whole trajectory "
-           "exactly unchanged (A x depends only on the sum of x), not merely 'almost unchanged'",
-           {"key_material_identical_first_300_blocks": full_rs == full_nr}, location="Remark 11")
+    sum_ok = all(len(set(row)) == 1 and row == T.A[0] for row in T.A)
+    r.prop("rem11.rotation_no_effect", "Remark 11: for A = (0.95/4) J the contraction depends only on the "
+           "coordinate sum, which rotation preserves, so the next iterate (and the whole key stream) is "
+           "unchanged by re-seeding", sum_ok and full_rs == full_nr,
+           {"A_is_constant_matrix": sum_ok, "key_material_identical_first_300_blocks": full_rs == full_nr},
+           location="Remark 11", reported=rep("rem11_rotation_unchanged"))
 
     # --- data for figures ---------------------------------------------------
     T5 = AffineContraction(I.SEC5_A, I.SEC5_B)
@@ -125,6 +128,13 @@ def run(ctx: Context):
     r.info("keystream.exploratory_random", "Exploratory: frequency test on random Sec 6.1 instances "
            "(2000 blocks each). Not a manuscript claim; no uniformity is claimed for any variant.",
            rows_random, location="Sec. 6.2 / Remark 11")
+    fb_row, sw_row = rows[-2], rows[-1]
+    r.prop("rem11.exploratory_reject", "Remark 11: exploratory tests reject uniformity for both the feedback "
+           "and the switching configuration (frequency test, log10 p < -2); no uniformity is claimed",
+           fb_row["log10_p"] < -2 and sw_row["log10_p"] < -2,
+           {"feedback": {"distinct_symbols": fb_row["distinct_symbols"], "log10_p": fb_row["log10_p"]},
+            "switching": {"distinct_symbols": sw_row["distinct_symbols"], "log10_p": sw_row["log10_p"]}},
+           location="Remark 11", reported=rep("rem11_exploratory_reject"))
     for row in rows[1:]:
         r.info(f"keystream.exploratory.{row['configuration'][:24].replace(' ', '_')}",
                f"Exploratory frequency test: {row['configuration']}",

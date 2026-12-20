@@ -5,10 +5,10 @@
     "mode": "full"
   },
   "summary": {
-    "PASS": 171,
-    "DISCREPANCY": 3,
+    "PASS": 195,
+    "DISCREPANCY": 0,
     "FAIL": 0,
-    "INFO": 18
+    "INFO": 26
   },
   "checks": [
     {
@@ -1047,17 +1047,186 @@
       "id": "kpa.singular_count",
       "module": "Linear known-plaintext experiment (Section 6.1, Proposition 7, Remark 8)",
       "location": "Sec. 6.1",
-      "description": "Number of singular K_hat in 1000 trials (manuscript seed 1 vs our replication ensemble)",
-      "kind": "statistical",
-      "reported": 732,
+      "description": "Seed 1: number of singular K_hat in 1000 trials",
+      "kind": "exact",
+      "reported": 698,
+      "computed": 698,
+      "status": "PASS",
+      "criterion": "exact equality",
+      "explanation": "",
+      "recommendation": ""
+    },
+    {
+      "id": "kpa.invertible_count",
+      "module": "Linear known-plaintext experiment (Section 6.1, Proposition 7, Remark 8)",
+      "location": "Sec. 6.1",
+      "description": "Seed 1: number of invertible K_hat",
+      "kind": "exact",
+      "reported": 302,
+      "computed": 302,
+      "status": "PASS",
+      "criterion": "exact equality",
+      "explanation": "",
+      "recommendation": ""
+    },
+    {
+      "id": "kpa.singular_rate",
+      "module": "Linear known-plaintext experiment (Section 6.1, Proposition 7, Remark 8)",
+      "location": "Sec. 6.1",
+      "description": "Seed 1: singular fraction",
+      "kind": "exact",
+      "reported": 0.698,
+      "computed": 0.698,
+      "status": "PASS",
+      "criterion": "exact equality",
+      "explanation": "",
+      "recommendation": ""
+    },
+    {
+      "id": "kpa.reseed_within_6",
+      "module": "Linear known-plaintext experiment (Section 6.1, Proposition 7, Remark 8)",
+      "location": "Sec. 6.1",
+      "description": "Seed 1: trials in which Algorithm 1 re-seeds within the six blocks",
+      "kind": "exact",
+      "reported": 152,
+      "computed": 152,
+      "status": "PASS",
+      "criterion": "exact equality",
+      "explanation": "",
+      "recommendation": ""
+    },
+    {
+      "id": "kpa.no_reseed_singular",
+      "module": "Linear known-plaintext experiment (Section 6.1, Proposition 7, Remark 8)",
+      "location": "Sec. 6.1",
+      "description": "Sensitivity run without re-seeding: singular K_hat",
+      "kind": "exact",
+      "reported": 694,
+      "computed": 694,
+      "status": "PASS",
+      "criterion": "exact equality",
+      "explanation": "",
+      "recommendation": ""
+    },
+    {
+      "id": "kpa.protocol",
+      "module": "Linear known-plaintext experiment (Section 6.1, Proposition 7, Remark 8)",
+      "location": "Sec. 6.1",
+      "description": "Trials follow the protocol documented in Sec. 6.1 and docs/MATHEMATICAL_ASSUMPTIONS.md (K uniform on GL4(Z26) by rejection; diagonal a_i ~ U(0.3, 0.95), k = max a_i; re-seeding per Algorithm 1)",
+      "kind": "property",
+      "reported": "holds",
       "computed": {
-        "this_run_seed1": 698,
-        "this_run_invertible": 302,
-        "ensemble_pooled_rate": 0.7175,
-        "binomial_p_of_reported_count": 0.3254
+        "K invertible mod 26 in every trial": true,
+        "k = max a_i in [0.3, 0.95]": true,
+        "horizon = max(1, N*) (Algorithm 1)": true,
+        "re-seed within six blocks iff horizon <= 5": true,
+        "trial records written": true
       },
       "status": "PASS",
-      "criterion": "exact two-sided binomial test of the reported count against the pooled ensemble rate (20000 trials, seeds 101-120): p >= 0.01",
+      "criterion": "property holds on every tested case",
+      "explanation": "",
+      "recommendation": ""
+    },
+    {
+      "id": "kpa.ensemble_seeds",
+      "module": "Linear known-plaintext experiment (Section 6.1, Proposition 7, Remark 8)",
+      "location": "Sec. 6.1",
+      "description": "Number of independent seeds in the pooled experiment",
+      "kind": "exact",
+      "reported": 20,
+      "computed": 20,
+      "status": "PASS",
+      "criterion": "exact equality",
+      "explanation": "",
+      "recommendation": ""
+    },
+    {
+      "id": "kpa.pooled_singular",
+      "module": "Linear known-plaintext experiment (Section 6.1, Proposition 7, Remark 8)",
+      "location": "Sec. 6.1 / Abstract",
+      "description": "Pooled singular count",
+      "kind": "exact",
+      "reported": 14350,
+      "computed": 14350,
+      "status": "PASS",
+      "criterion": "exact equality",
+      "explanation": "",
+      "recommendation": ""
+    },
+    {
+      "id": "kpa.pooled_trials",
+      "module": "Linear known-plaintext experiment (Section 6.1, Proposition 7, Remark 8)",
+      "location": "Sec. 6.1 / Abstract",
+      "description": "Pooled number of trials",
+      "kind": "exact",
+      "reported": 20000,
+      "computed": 20000,
+      "status": "PASS",
+      "criterion": "exact equality",
+      "explanation": "",
+      "recommendation": ""
+    },
+    {
+      "id": "kpa.pooled_rate",
+      "module": "Linear known-plaintext experiment (Section 6.1, Proposition 7, Remark 8)",
+      "location": "Sec. 6.1 / Abstract",
+      "description": "Pooled singular rate (percent, 2 decimals)",
+      "kind": "exact",
+      "reported": 71.75,
+      "computed": 71.75,
+      "status": "PASS",
+      "criterion": "exact equality",
+      "explanation": "",
+      "recommendation": ""
+    },
+    {
+      "id": "kpa.pooled_wilson99",
+      "module": "Linear known-plaintext experiment (Section 6.1, Proposition 7, Remark 8)",
+      "location": "Sec. 6.1",
+      "description": "99% Wilson interval of the pooled rate (percent, 1 decimal)",
+      "kind": "exact",
+      "reported": [
+        70.9,
+        72.6
+      ],
+      "computed": [
+        70.9,
+        72.6
+      ],
+      "status": "PASS",
+      "criterion": "exact equality",
+      "explanation": "",
+      "recommendation": ""
+    },
+    {
+      "id": "rem8.pooled_counts",
+      "module": "Linear known-plaintext experiment (Section 6.1, Proposition 7, Remark 8)",
+      "location": "Remark 8 / Sec. 6.1",
+      "description": "Remark 8: pooled counts quoted",
+      "kind": "exact",
+      "reported": [
+        14350,
+        20000
+      ],
+      "computed": [
+        14350,
+        20000
+      ],
+      "status": "PASS",
+      "criterion": "exact equality",
+      "explanation": "",
+      "recommendation": ""
+    },
+    {
+      "id": "rem8.pooled_rate",
+      "module": "Linear known-plaintext experiment (Section 6.1, Proposition 7, Remark 8)",
+      "location": "Remark 8 / Sec. 6.1",
+      "description": "Remark 8: pooled rate quoted",
+      "kind": "numeric",
+      "reported": 0.7175,
+      "computed": 0.7175,
+      "status": "PASS",
+      "criterion": "|computed - reported| <= 5e-05",
       "explanation": "",
       "recommendation": ""
     },
@@ -1065,53 +1234,16 @@
       "id": "kpa.seed1_vs_theory",
       "module": "Linear known-plaintext experiment (Section 6.1, Proposition 7, Remark 8)",
       "location": "Sec. 6.1",
-      "description": "This repository's seed-1 run vs the Remark 8 prediction",
-      "kind": "info",
-      "reported": null,
+      "description": "Seed-1 singular count is consistent with Remark 8's random-matrix value",
+      "kind": "statistical",
+      "reported": "consistent with Remark 8",
       "computed": {
         "singular": 698,
-        "rate": 0.698,
-        "theory": 0.71786,
+        "theory": 0.717864,
         "binomial_p": 0.1706
       },
-      "status": "INFO",
-      "criterion": "",
-      "explanation": "",
-      "recommendation": ""
-    },
-    {
-      "id": "kpa.replication_rate_1",
-      "module": "Linear known-plaintext experiment (Section 6.1, Proposition 7, Remark 8)",
-      "location": "Sec. 6.1",
-      "description": "Manuscript's independent re-implementation rate 75.7% vs our ensemble",
-      "kind": "statistical",
-      "reported": 0.757,
-      "computed": {
-        "ensemble_pooled_rate": 0.7175,
-        "binomial_p": 0.0055,
-        "ensemble_min_rate": 0.693,
-        "ensemble_max_rate": 0.738
-      },
-      "status": "DISCREPANCY",
-      "criterion": "exact two-sided binomial test against the pooled ensemble rate: p >= 0.01",
-      "explanation": "A 1000-trial rate this far from the pooled rate has binomial probability below 1%; it may come from a different sampling protocol or be an unusual sample.",
-      "recommendation": "Give the seeds and protocol of the independent re-implementation, or report the pooled rate with its confidence interval instead of single-run values."
-    },
-    {
-      "id": "kpa.replication_rate_2",
-      "module": "Linear known-plaintext experiment (Section 6.1, Proposition 7, Remark 8)",
-      "location": "Sec. 6.1",
-      "description": "Manuscript's independent re-implementation rate 70.2% vs our ensemble",
-      "kind": "statistical",
-      "reported": 0.702,
-      "computed": {
-        "ensemble_pooled_rate": 0.7175,
-        "binomial_p": 0.2764,
-        "ensemble_min_rate": 0.693,
-        "ensemble_max_rate": 0.738
-      },
       "status": "PASS",
-      "criterion": "exact two-sided binomial test against the pooled ensemble rate: p >= 0.01",
+      "criterion": "exact two-sided binomial test against 1-|GL4(Z26)|/26^16: p >= 0.01",
       "explanation": "",
       "recommendation": ""
     },
@@ -1136,12 +1268,11 @@
       "id": "kpa.diagnostics",
       "module": "Linear known-plaintext experiment (Section 6.1, Proposition 7, Remark 8)",
       "location": "Sec. 6.1",
-      "description": "Extra diagnostics (seed 1): round-matrix recovery, re-seeds within the six blocks, trials whose six round keys were all equal",
+      "description": "Extra diagnostics (seed 1): round-matrix recovery, trials whose six round keys were all equal",
       "kind": "info",
       "reported": null,
       "computed": {
         "K_hat_equals_a_round_matrix": 0,
-        "reseed_within_6_blocks": 152,
         "all_six_round_keys_equal": 0
       },
       "status": "INFO",
@@ -1150,14 +1281,13 @@
       "recommendation": ""
     },
     {
-      "id": "kpa.no_reseed_sensitivity",
+      "id": "kpa.no_reseed_structural",
       "module": "Linear known-plaintext experiment (Section 6.1, Proposition 7, Remark 8)",
       "location": "Sec. 6.1",
-      "description": "Sensitivity variant without re-seeding (same random stream)",
+      "description": "Sensitivity variant without re-seeding: structural outcomes",
       "kind": "info",
       "reported": null,
       "computed": {
-        "singular": 694,
         "sixth_block_decrypted": 0,
         "K_hat_equals_K": 0
       },
@@ -1165,6 +1295,59 @@
       "criterion": "",
       "explanation": "",
       "recommendation": ""
+    },
+    {
+      "id": "hist.kpa_singular_732",
+      "module": "Linear known-plaintext experiment (Section 6.1, Proposition 7, Remark 8)",
+      "location": "Sec. 6.1 (first submission)",
+      "description": "[first submission, verdict PASS] Singular K_hat = 732 of 1000 (unpublished script)",
+      "kind": "historical",
+      "reported": 732,
+      "computed": {
+        "seed1_this_implementation": 698,
+        "pooled_rate": 0.7175,
+        "binomial_p": 0.3254
+      },
+      "status": "INFO",
+      "criterion": "exact two-sided binomial test against the pooled rate: p >= 0.01",
+      "explanation": "Statistically consistent with the pooled rate but not reproducible: the first submission's script and random stream were unpublished.",
+      "recommendation": "Replaced by the reference implementation's seed-1 counts 698 / 302."
+    },
+    {
+      "id": "hist.kpa_replication_rate_1",
+      "module": "Linear known-plaintext experiment (Section 6.1, Proposition 7, Remark 8)",
+      "location": "Sec. 6.1 (first submission)",
+      "description": "[first submission, verdict DISCREPANCY] Independent re-implementation singularity rate 75.7%",
+      "kind": "historical",
+      "reported": 0.757,
+      "computed": {
+        "pooled_rate": 0.7175,
+        "binomial_p": 0.0055,
+        "ensemble_min_rate": 0.693,
+        "ensemble_max_rate": 0.738
+      },
+      "status": "INFO",
+      "criterion": "exact two-sided binomial test against the pooled rate: p >= 0.01",
+      "explanation": "Inconsistent with the pooled rate (binomial probability below 1%); the re-implementation's protocol and seeds were not documented.",
+      "recommendation": "Withdrawn; the revision reports the pooled rate 71.75% over 20 000 trials with its 99% Wilson interval."
+    },
+    {
+      "id": "hist.kpa_replication_rate_2",
+      "module": "Linear known-plaintext experiment (Section 6.1, Proposition 7, Remark 8)",
+      "location": "Sec. 6.1 (first submission)",
+      "description": "[first submission, verdict PASS] Independent re-implementation singularity rate 70.2%",
+      "kind": "historical",
+      "reported": 0.702,
+      "computed": {
+        "pooled_rate": 0.7175,
+        "binomial_p": 0.2764,
+        "ensemble_min_rate": 0.693,
+        "ensemble_max_rate": 0.738
+      },
+      "status": "INFO",
+      "criterion": "exact two-sided binomial test against the pooled rate: p >= 0.01",
+      "explanation": "Consistent with the pooled rate, but undocumented seeds and protocol.",
+      "recommendation": "Withdrawn; the revision reports the pooled rate 71.75% over 20 000 trials with its 99% Wilson interval."
     },
     {
       "id": "rem8.monte_carlo",
@@ -1365,14 +1548,15 @@
       "id": "rem11.rotation_no_effect",
       "module": "Key-stream distribution and structural limitation (Section 6.2, Table 3, Remark 11)",
       "location": "Remark 11",
-      "description": "For A = (0.95/4) J the rotation re-seed leaves the whole trajectory exactly unchanged (A x depends only on the sum of x), not merely 'almost unchanged'",
-      "kind": "info",
-      "reported": null,
+      "description": "Remark 11: for A = (0.95/4) J the contraction depends only on the coordinate sum, which rotation preserves, so the next iterate (and the whole key stream) is unchanged by re-seeding",
+      "kind": "property",
+      "reported": "rotation preserves the coordinate sum exactly; the next contraction iterate is unchanged",
       "computed": {
+        "A_is_constant_matrix": true,
         "key_material_identical_first_300_blocks": true
       },
-      "status": "INFO",
-      "criterion": "",
+      "status": "PASS",
+      "criterion": "property holds on every tested case",
       "explanation": "",
       "recommendation": ""
     },
@@ -1390,6 +1574,28 @@
       },
       "status": "INFO",
       "criterion": "",
+      "explanation": "",
+      "recommendation": ""
+    },
+    {
+      "id": "rem11.exploratory_reject",
+      "module": "Key-stream distribution and structural limitation (Section 6.2, Table 3, Remark 11)",
+      "location": "Remark 11",
+      "description": "Remark 11: exploratory tests reject uniformity for both the feedback and the switching configuration (frequency test, log10 p < -2); no uniformity is claimed",
+      "kind": "property",
+      "reported": "exploratory repository tests reject uniformity for both configurations examined (feedback, switching)",
+      "computed": {
+        "feedback": {
+          "distinct_symbols": 5,
+          "log10_p": -2158.274
+        },
+        "switching": {
+          "distinct_symbols": 2,
+          "log10_p": -2156.546
+        }
+      },
+      "status": "PASS",
+      "criterion": "property holds on every tested case",
       "explanation": "",
       "recommendation": ""
     },
@@ -1448,64 +1654,157 @@
       "id": "freeze.median",
       "module": "Key-stream freezing without re-seeding (Section 6.2, Proposition 5(b))",
       "location": "Sec. 6.2",
-      "description": "Median freezing block over 1000 instances (no re-seeding)",
-      "kind": "statistical",
-      "reported": 18,
+      "description": "Seed 2: median freezing block over 1000 instances (no re-seeding)",
+      "kind": "exact",
+      "reported": 19,
+      "computed": 19.0,
+      "status": "PASS",
+      "criterion": "exact equality",
+      "explanation": "",
+      "recommendation": ""
+    },
+    {
+      "id": "freeze.median_ensemble",
+      "module": "Key-stream freezing without re-seeding (Section 6.2, Proposition 5(b))",
+      "location": "Sec. 6.2",
+      "description": "Seed-2 median in the context of the replication ensemble (no manuscript claim; band = mean +/- 2.576 SD)",
+      "kind": "info",
+      "reported": null,
       "computed": {
-        "this_run_seed2": 19.0,
+        "seed2": 19.0,
         "ensemble_mean": 18.77,
         "ensemble_sd": 0.91,
         "ensemble_range": [
           17.0,
           20.5
-        ]
+        ],
+        "within_band": true
       },
-      "status": "PASS",
-      "criterion": "reported value within ensemble mean +/- 2.576 SD (20 seeds x 1000 instances)",
+      "status": "INFO",
+      "criterion": "",
       "explanation": "",
       "recommendation": ""
+    },
+    {
+      "id": "hist.freeze_median",
+      "module": "Key-stream freezing without re-seeding (Section 6.2, Proposition 5(b))",
+      "location": "Sec. 6.2 (first submission)",
+      "description": "[first submission, verdict PASS] Median freezing block 18 (unpublished script)",
+      "kind": "historical",
+      "reported": 18,
+      "computed": {
+        "seed2_this_implementation": 19.0,
+        "ensemble_mean": 18.77,
+        "ensemble_sd": 0.91
+      },
+      "status": "INFO",
+      "criterion": "within ensemble mean +/- 2.576 SD",
+      "explanation": "Statistically consistent with the ensemble but not reproducible: the first submission's script and random stream were unpublished.",
+      "recommendation": "Replaced by the reference implementation's seed-2 values 19 / 48 / 158."
     },
     {
       "id": "freeze.p90",
       "module": "Key-stream freezing without re-seeding (Section 6.2, Proposition 5(b))",
       "location": "Sec. 6.2",
-      "description": "90th percentile freezing block over 1000 instances (no re-seeding)",
-      "kind": "statistical",
-      "reported": 46,
+      "description": "Seed 2: 90th percentile freezing block over 1000 instances (no re-seeding)",
+      "kind": "exact",
+      "reported": 48,
+      "computed": 48.0,
+      "status": "PASS",
+      "criterion": "exact equality",
+      "explanation": "",
+      "recommendation": ""
+    },
+    {
+      "id": "freeze.p90_ensemble",
+      "module": "Key-stream freezing without re-seeding (Section 6.2, Proposition 5(b))",
+      "location": "Sec. 6.2",
+      "description": "Seed-2 90th percentile in the context of the replication ensemble (no manuscript claim; band = mean +/- 2.576 SD)",
+      "kind": "info",
+      "reported": null,
       "computed": {
-        "this_run_seed2": 48.0,
+        "seed2": 48.0,
         "ensemble_mean": 48.03,
         "ensemble_sd": 1.44,
         "ensemble_range": [
           45.10000000000002,
           51.0
-        ]
+        ],
+        "within_band": true
       },
-      "status": "PASS",
-      "criterion": "reported value within ensemble mean +/- 2.576 SD (20 seeds x 1000 instances)",
+      "status": "INFO",
+      "criterion": "",
       "explanation": "",
       "recommendation": ""
+    },
+    {
+      "id": "hist.freeze_p90",
+      "module": "Key-stream freezing without re-seeding (Section 6.2, Proposition 5(b))",
+      "location": "Sec. 6.2 (first submission)",
+      "description": "[first submission, verdict PASS] 90th percentile freezing block 46 (unpublished script)",
+      "kind": "historical",
+      "reported": 46,
+      "computed": {
+        "seed2_this_implementation": 48.0,
+        "ensemble_mean": 48.03,
+        "ensemble_sd": 1.44
+      },
+      "status": "INFO",
+      "criterion": "within ensemble mean +/- 2.576 SD",
+      "explanation": "Statistically consistent with the ensemble but not reproducible: the first submission's script and random stream were unpublished.",
+      "recommendation": "Replaced by the reference implementation's seed-2 values 19 / 48 / 158."
     },
     {
       "id": "freeze.max",
       "module": "Key-stream freezing without re-seeding (Section 6.2, Proposition 5(b))",
       "location": "Sec. 6.2",
-      "description": "Maximum freezing block over 1000 instances (no re-seeding)",
-      "kind": "statistical",
-      "reported": 124,
+      "description": "Seed 2: maximum freezing block over 1000 instances (no re-seeding)",
+      "kind": "exact",
+      "reported": 158,
+      "computed": 158,
+      "status": "PASS",
+      "criterion": "exact equality",
+      "explanation": "",
+      "recommendation": ""
+    },
+    {
+      "id": "freeze.max_ensemble",
+      "module": "Key-stream freezing without re-seeding (Section 6.2, Proposition 5(b))",
+      "location": "Sec. 6.2",
+      "description": "Seed-2 maximum in the context of the replication ensemble (no manuscript claim; band = mean +/- 2.576 SD)",
+      "kind": "info",
+      "reported": null,
       "computed": {
-        "this_run_seed2": 158,
+        "seed2": 158,
         "ensemble_mean": 127.65,
         "ensemble_sd": 18.31,
         "ensemble_range": [
           104,
           174
-        ]
+        ],
+        "within_band": true
       },
-      "status": "PASS",
-      "criterion": "reported value within ensemble mean +/- 2.576 SD (20 seeds x 1000 instances)",
+      "status": "INFO",
+      "criterion": "",
       "explanation": "",
       "recommendation": ""
+    },
+    {
+      "id": "hist.freeze_max",
+      "module": "Key-stream freezing without re-seeding (Section 6.2, Proposition 5(b))",
+      "location": "Sec. 6.2 (first submission)",
+      "description": "[first submission, verdict PASS] Maximum freezing block 124 (unpublished script)",
+      "kind": "historical",
+      "reported": 124,
+      "computed": {
+        "seed2_this_implementation": 158,
+        "ensemble_mean": 127.65,
+        "ensemble_sd": 18.31
+      },
+      "status": "INFO",
+      "criterion": "within ensemble mean +/- 2.576 SD",
+      "explanation": "Statistically consistent with the ensemble but not reproducible: the first submission's script and random stream were unpublished.",
+      "recommendation": "Replaced by the reference implementation's seed-2 values 19 / 48 / 158."
     },
     {
       "id": "prop5b.bound_random",
@@ -1570,12 +1869,12 @@
       "id": "keyspace.GL4_Z13_exact",
       "module": "Keyspace and storage (Sections 6.3, 6.5, Remark 8, Proposition 16)",
       "location": "Sec. 6.3",
-      "description": "|GL4(Z13)| exact value (reviewer request)",
-      "kind": "info",
-      "reported": null,
+      "description": "|GL4(Z13)| exact value, product of (13^4 - 13^i), i = 0..3",
+      "kind": "exact",
+      "reported": 610296923230525440,
       "computed": 610296923230525440,
-      "status": "INFO",
-      "criterion": "",
+      "status": "PASS",
+      "criterion": "exact equality",
       "explanation": "",
       "recommendation": ""
     },
@@ -2264,6 +2563,84 @@
       "recommendation": ""
     },
     {
+      "id": "prop18.general_modulus_bound",
+      "module": "Modular extensions (Section 7, Examples 4-11)",
+      "location": "Prop. 18 (general modulus)",
+      "description": "Revised Prop. 18: with g_m(c) = c/m and eps = 1 - k - max b_i the worst case k_i + b_i + eps (m-1)/m is < 1 (m in {26, 3, 29, 31, 37, 257}, d in {2, 3, 4, 5, 8}, diagonal and fully coupled A)",
+      "kind": "property",
+      "reported": "with g_m(c) = c/m and 0 < eps <= 1 - k - max_i b_i, x_{n+1} in [0,1]^d for every modulus m >= 2 and dimension d (incl. GF(p), m = p)",
+      "computed": {
+        "instances": 120,
+        "max_worst_case": 0.9999925015867027,
+        "adversarial_runs": 120,
+        "round_trips": 120,
+        "blocks": 2400,
+        "moduli": [
+          26,
+          3,
+          29,
+          31,
+          37,
+          257
+        ],
+        "dimensions": [
+          2,
+          3,
+          4,
+          5,
+          8
+        ]
+      },
+      "status": "PASS",
+      "criterion": "property holds on every tested case",
+      "explanation": "",
+      "recommendation": ""
+    },
+    {
+      "id": "prop18.general_modulus_adversarial",
+      "module": "Modular extensions (Section 7, Examples 4-11)",
+      "location": "Prop. 18 (general modulus)",
+      "description": "Revised Prop. 18: adversarial runs from x0 = (1, ..., 1) with C = (m-1, ..., m-1) every block stay in [0,1]^d",
+      "kind": "property",
+      "reported": "holds",
+      "computed": {
+        "runs": 120
+      },
+      "status": "PASS",
+      "criterion": "property holds on every tested case",
+      "explanation": "",
+      "recommendation": ""
+    },
+    {
+      "id": "prop18.general_modulus_roundtrip",
+      "module": "Modular extensions (Section 7, Examples 4-11)",
+      "location": "Sec. 7.3 / Prop. 18",
+      "description": "Feedback ciphers over Z_26 and GF(p) (diagonal and full-matrix round keys; power map over GF(p); re-seeding at N*) decrypt correctly and every iterate stays in [0,1]^d",
+      "kind": "property",
+      "reported": "holds",
+      "computed": {
+        "round_trips": 120,
+        "blocks": 2400
+      },
+      "status": "PASS",
+      "criterion": "property holds on every tested case",
+      "explanation": "",
+      "recommendation": ""
+    },
+    {
+      "id": "prop18.modulus_enforced",
+      "module": "Modular extensions (Section 7, Examples 4-11)",
+      "location": "Sec. 7.3 (implementation)",
+      "description": "The implementation refuses a feedback normalisation whose modulus differs from the cipher modulus (g_26 with a GF(257) cipher)",
+      "kind": "property",
+      "reported": "holds",
+      "computed": true,
+      "status": "PASS",
+      "criterion": "property holds on every tested case",
+      "explanation": "",
+      "recommendation": ""
+    },
+    {
       "id": "ex7.s0",
       "module": "Modular extensions (Section 7, Examples 4-11)",
       "location": "Example 7",
@@ -2802,7 +3179,7 @@
       "computed": {
         "cases": 20000,
         "formula_mismatches": 0,
-        "fallback_cases": 2316,
+        "fallback_cases": 2359,
         "fallback_failures": 0
       },
       "status": "PASS",
@@ -2972,6 +3349,44 @@
       "kind": "property",
       "reported": "holds",
       "computed": true,
+      "status": "PASS",
+      "criterion": "property holds on every tested case",
+      "explanation": "",
+      "recommendation": ""
+    },
+    {
+      "id": "prop27.bound_3d",
+      "module": "Modular extensions (Section 7, Examples 4-11)",
+      "location": "Prop. 27",
+      "description": "Prop. 27 / 5(a): for n > N*, each phi(x_{n,i}) takes at most 3 values and D_n at most 3^d values (d in {2, 3, 5, 6}, 80 blocks past N*)",
+      "kind": "property",
+      "reported": "3^d replaces 81 in Prop. 5(a)",
+      "computed": {
+        "2": {
+          "instances": 6,
+          "max_values_per_coordinate": 2,
+          "max_distinct_D": 2,
+          "bound_3^d": 9
+        },
+        "3": {
+          "instances": 6,
+          "max_values_per_coordinate": 1,
+          "max_distinct_D": 1,
+          "bound_3^d": 27
+        },
+        "5": {
+          "instances": 6,
+          "max_values_per_coordinate": 2,
+          "max_distinct_D": 2,
+          "bound_3^d": 243
+        },
+        "6": {
+          "instances": 6,
+          "max_values_per_coordinate": 2,
+          "max_distinct_D": 2,
+          "bound_3^d": 729
+        }
+      },
       "status": "PASS",
       "criterion": "property holds on every tested case",
       "explanation": "",
@@ -3160,14 +3575,133 @@
       "recommendation": ""
     },
     {
-      "id": "sec78.identity_exponent",
+      "id": "prop29.identity_cases",
+      "module": "Modular extensions (Section 7, Examples 4-11)",
+      "location": "Prop. 29",
+      "description": "Revised Prop. 29: an admissible exponent gives the identity map exactly when e = 1 (mod p-1) (all admissible e <= p, p in {3, 5, 7, 11, 13, 31, 257}; exhaustive over GF(p))",
+      "kind": "property",
+      "reported": "admissible e with e = 1 (mod p-1) gives the identity map",
+      "computed": {
+        "3": {
+          "admissible_exponents": 2,
+          "identity_exponents": [
+            1,
+            3
+          ],
+          "non_identity_exponents": 0
+        },
+        "5": {
+          "admissible_exponents": 3,
+          "identity_exponents": [
+            1,
+            5
+          ],
+          "non_identity_exponents": 1
+        },
+        "7": {
+          "admissible_exponents": 3,
+          "identity_exponents": [
+            1,
+            7
+          ],
+          "non_identity_exponents": 1
+        },
+        "11": {
+          "admissible_exponents": 5,
+          "identity_exponents": [
+            1,
+            11
+          ],
+          "non_identity_exponents": 3
+        },
+        "13": {
+          "admissible_exponents": 5,
+          "identity_exponents": [
+            1,
+            13
+          ],
+          "non_identity_exponents": 3
+        },
+        "31": {
+          "admissible_exponents": 9,
+          "identity_exponents": [
+            1,
+            31
+          ],
+          "non_identity_exponents": 7
+        },
+        "257": {
+          "admissible_exponents": 129,
+          "identity_exponents": [
+            1,
+            257
+          ],
+          "non_identity_exponents": 127
+        }
+      },
+      "status": "PASS",
+      "criterion": "property holds on every tested case",
+      "explanation": "",
+      "recommendation": ""
+    },
+    {
+      "id": "prop29.non_identity_nonadditive",
+      "module": "Modular extensions (Section 7, Examples 4-11)",
+      "location": "Prop. 29",
+      "description": "Revised Prop. 29: every non-identity admissible power map is non-additive (explicit counterexample a, b for each e)",
+      "kind": "property",
+      "reported": "every other admissible e gives a non-additive map",
+      "computed": true,
+      "status": "PASS",
+      "criterion": "property holds on every tested case",
+      "explanation": "",
+      "recommendation": ""
+    },
+    {
+      "id": "prop29.gf3",
+      "module": "Modular extensions (Section 7, Examples 4-11)",
+      "location": "Prop. 29",
+      "description": "Over GF(3) every admissible exponent is odd, hence = 1 (mod 2): the layer is always the identity there",
+      "kind": "info",
+      "reported": null,
+      "computed": {
+        "admissible_exponents": 2,
+        "identity_exponents": [
+          1,
+          3
+        ],
+        "non_identity_exponents": 0
+      },
+      "status": "INFO",
+      "criterion": "",
+      "explanation": "",
+      "recommendation": ""
+    },
+    {
+      "id": "sec78.identity_conditions",
       "module": "Modular extensions (Section 7, Examples 4-11)",
       "location": "Sec. 7.8 (Security consequence)",
-      "description": "'The layer removes per-block linearity' for every block",
+      "description": "Sec. 7.8: Definition 28 selects e = 1 (mod p-1) exactly when x_{n,1} < 1/(p-2) (e = 1) or x_{n,1} = 1 (e = p); start values e0 in {1, p-1}",
       "kind": "property",
-      "reported": "nonlinear for every block",
+      "reported": "Definition 28 can select e = 1 (mod p-1), including when x_{n,1} < 1/(p-2) or x_{n,1} = 1; the block map is then affine",
       "computed": {
-        "start values e0 giving sigma = identity": {
+        "identity_start_values": {
+          "5": [
+            1,
+            4
+          ],
+          "7": [
+            1,
+            6
+          ],
+          "11": [
+            1,
+            10
+          ],
+          "13": [
+            1,
+            12
+          ],
           "31": [
             1,
             30
@@ -3177,20 +3711,116 @@
             256
           ]
         },
-        "x_{n,1} range for e0 = 1": {
-          "31": "[0, 1/29)",
-          "257": "[0, 1/255)"
+        "boundary_cases": {
+          "5": {
+            "x = 0": true,
+            "x just below 1/(p-2)": true,
+            "x = 1/(p-2)": false,
+            "x = (p-3)/(p-2)": false,
+            "x = 1": true
+          },
+          "7": {
+            "x = 0": true,
+            "x just below 1/(p-2)": true,
+            "x = 1/(p-2)": false,
+            "x = (p-3)/(p-2)": false,
+            "x = 1": true
+          },
+          "11": {
+            "x = 0": true,
+            "x just below 1/(p-2)": true,
+            "x = 1/(p-2)": false,
+            "x = (p-3)/(p-2)": false,
+            "x = 1": true
+          },
+          "13": {
+            "x = 0": true,
+            "x just below 1/(p-2)": true,
+            "x = 1/(p-2)": false,
+            "x = (p-3)/(p-2)": false,
+            "x = 1": true
+          },
+          "31": {
+            "x = 0": true,
+            "x just below 1/(p-2)": true,
+            "x = 1/(p-2)": false,
+            "x = (p-3)/(p-2)": false,
+            "x = 1": true
+          },
+          "257": {
+            "x = 0": true,
+            "x just below 1/(p-2)": true,
+            "x = 1/(p-2)": false,
+            "x = (p-3)/(p-2)": false,
+            "x = 1": true
+          }
         }
       },
-      "status": "DISCREPANCY",
+      "status": "PASS",
+      "criterion": "property holds on every tested case",
+      "explanation": "",
+      "recommendation": ""
+    },
+    {
+      "id": "prop29.correctness_both_cases",
+      "module": "Modular extensions (Section 7, Examples 4-11)",
+      "location": "Prop. 29 / Sec. 7.8",
+      "description": "Power-map ciphers over GF(31) decrypt correctly in identity blocks (C_n = K_n P_n + v_n) and in non-identity blocks; both kinds occur",
+      "kind": "property",
+      "reported": "holds",
+      "computed": {
+        "identity": 89,
+        "non_identity": 115
+      },
+      "status": "PASS",
+      "criterion": "property holds on every tested case",
+      "explanation": "",
+      "recommendation": ""
+    },
+    {
+      "id": "hist.sec78_every_block_nonlinear",
+      "module": "Modular extensions (Section 7, Examples 4-11)",
+      "location": "Sec. 7.8 (first submission)",
+      "description": "[first submission, verdict DISCREPANCY] 'The layer removes per-block linearity' for every block",
+      "kind": "historical",
+      "reported": "the layer removes per-block linearity (every block nonlinear)",
+      "computed": {
+        "identity start values e0": {
+          "5": [
+            1,
+            4
+          ],
+          "7": [
+            1,
+            6
+          ],
+          "11": [
+            1,
+            10
+          ],
+          "13": [
+            1,
+            12
+          ],
+          "31": [
+            1,
+            30
+          ],
+          "257": [
+            1,
+            256
+          ]
+        }
+      },
+      "status": "INFO",
       "criterion": "no admissible block has e_n = 1 (mod p-1)",
-      "explanation": "Definition 28 yields e_n = 1 whenever x_{n,1} < 1/(p-2), and e_n = p (= 1 mod p-1, so c^p = c) when x_{n,1} = 1; in those blocks sigma is the identity and the block map is linear. Proposition 29 itself is correct (it assumes e >= 2).",
-      "recommendation": "Either restrict the exponent to admissible values e >= 3 (e.g. map x_{n,1} onto the phi(p-1)-1 non-trivial units of Z_{p-1}) or state the exception explicitly in the security consequence of Section 7.8."
+      "explanation": "Definition 28 yields e_n = 1 when x_{n,1} < 1/(p-2) and e_n = p (= 1 mod p-1) when x_{n,1} = 1; sigma is then the identity and the block map is affine.",
+      "recommendation": "Revised Prop. 29 states that e = 1 (mod p-1) gives the identity, and the Sec. 7.8 security consequence names both cases."
     },
     {
       "id": "comp.equivalence",
       "module": "Composition of extensions (Sec. 7.10, Table 5)",
-      "location": "Sec. 7.10",
+      "location": "Sec. 7.10 (implementation)",
       "description": "The composed schedule with one extension enabled reproduces the base, feedback, switching and adaptive schedules exactly (round keys and ciphertexts, 18 blocks)",
       "kind": "property",
       "reported": "holds",
@@ -3207,51 +3837,19 @@
       "recommendation": ""
     },
     {
-      "id": "table5.feedback_gfp",
+      "id": "comp.joint_A",
       "module": "Composition of extensions (Sec. 7.10, Table 5)",
-      "location": "Table 5, Def. 17, Prop. 18, Sec. 7.10",
-      "description": "Ciphertext feedback (7.3) composes with the prime-field family (7.2) under Definition 17 and Proposition 18 as stated",
-      "kind": "property",
-      "reported": "7.3 composes with All (including 7.2: the GF(257) instantiation)",
-      "computed": {
-        "instances whose worst case leaves [0,1]^b": "40 / 40",
-        "random-plaintext runs that left the cube": "40 / 40",
-        "largest worst-case coordinate": 4.553538461538461
-      },
-      "status": "DISCREPANCY",
-      "criterion": "x_n stays in [0,1]^b for every ciphertext over GF(257) with eps = 1 - k - max b_i",
-      "explanation": "Definition 17 fixes g(c) = c/26. Over GF(p) ciphertext components reach p - 1, so eps g(c) reaches eps (p-1)/26, about 9.85 eps for p = 257, and the worst case k + max b_i + eps (p-1)/26 exceeds 1 whenever eps > 0. The iterate then leaves X, the quantizers are no longer defined on it, and the GF(257) cipher of Section 7.10 aborts (Proposition 18's invariance fails).",
-      "recommendation": "Define g(c) = c/m for the alphabet Z_m or GF(p) in use (g(c) = c/p over GF(p)); Proposition 18 and its proof then hold unchanged, because (m-1)/m < 1. Alternatively keep c/26 and require eps <= (1 - k - max b_i) * 26/(p-1)."
-    },
-    {
-      "id": "prop18.gfp_corrected",
-      "module": "Composition of extensions (Sec. 7.10, Table 5)",
-      "location": "Prop. 18 (corrected)",
-      "description": "With g(c) = c/p and eps = 1 - k - max b_i, x_n stays in [0,1]^b over GF(257): worst-case bound <= 1, random runs and adversarial runs (x0 = 1, C = (256,...,256))",
+      "location": "Table 5 / Sec. 7.10 (repository)",
+      "description": "Repository joint-correctness test (beyond the manuscript, which lists it as pending): feedback + switching (7.3 + 7.4) with g_p(c) = c/p and a common admissible gain decrypts correctly and stays in X. Correctness only; no security claim",
       "kind": "property",
       "reported": "holds",
       "computed": {
-        "max worst case": 0.9991712062256809,
-        "runs leaving cube": 0
-      },
-      "status": "PASS",
-      "criterion": "property holds on every tested case",
-      "explanation": "",
-      "recommendation": ""
-    },
-    {
-      "id": "sec710.variant_A",
-      "module": "Composition of extensions (Sec. 7.10, Table 5)",
-      "location": "Sec. 7.10, Table 5",
-      "description": "Section 7.10 cipher over GF(257), b = 5, 7.1+7.2+7.3+7.4+7.6+7.7+7.8 with g(c) = c/p: every random instance decrypts correctly and stays in X",
-      "kind": "property",
-      "reported": "holds",
-      "computed": {
-        "axes": "7.1+7.2+7.3+7.4+7.6+7.7+7.8",
+        "configuration": "feedback + switching (7.3 + 7.4)",
+        "with": "coupled A, GF(257), b = 5, full-matrix keys, power map",
         "round_trips_ok": true,
-        "reseeds": 219,
+        "reseeds": 218,
         "adaptive_triggers": 0,
-        "selector_changes": 455,
+        "selector_changes": 499,
         "blocks_with_identity_power_map": 0,
         "blocks": 1600
       },
@@ -3261,17 +3859,18 @@
       "recommendation": ""
     },
     {
-      "id": "sec710.variant_B",
+      "id": "comp.joint_B",
       "module": "Composition of extensions (Sec. 7.10, Table 5)",
-      "location": "Sec. 7.10, Table 5",
-      "description": "Section 7.10 cipher over GF(257), b = 5, 7.1+7.2+7.3+7.5+7.6+7.7+7.8 with g(c) = c/p: every random instance decrypts correctly and stays in X",
+      "location": "Table 5 / Sec. 7.10 (repository)",
+      "description": "Repository joint-correctness test (beyond the manuscript, which lists it as pending): feedback + adaptive re-seeding (7.3 + 7.5) with g_p(c) = c/p and a common admissible gain decrypts correctly and stays in X. Correctness only; no security claim",
       "kind": "property",
       "reported": "holds",
       "computed": {
-        "axes": "7.1+7.2+7.3+7.5+7.6+7.7+7.8",
+        "configuration": "feedback + adaptive re-seeding (7.3 + 7.5)",
+        "with": "coupled A, GF(257), b = 5, full-matrix keys, power map",
         "round_trips_ok": true,
-        "reseeds": 500,
-        "adaptive_triggers": 367,
+        "reseeds": 398,
+        "adaptive_triggers": 245,
         "selector_changes": 0,
         "blocks_with_identity_power_map": 0,
         "blocks": 1600
@@ -3282,20 +3881,37 @@
       "recommendation": ""
     },
     {
-      "id": "sec710.variant_AB",
+      "id": "comp.joint_AB",
       "module": "Composition of extensions (Sec. 7.10, Table 5)",
-      "location": "Table 5",
-      "description": "7.4 and 7.5 enabled together (Table 5 lists them as alternatives): correctness still holds; the exclusion is a design choice, not a correctness requirement. The trigger set [0, 1/M) of 7.5 lies inside the selector region s = 0 of 7.4, so the two read the same coordinate and are not independent",
+      "location": "Table 5 / Sec. 7.10 (repository)",
+      "description": "Repository joint-correctness test (beyond the manuscript, which lists it as pending): feedback + switching + adaptive re-seeding with g_p(c) = c/p and a common admissible gain decrypts correctly and stays in X. Correctness only; no security claim",
+      "kind": "property",
+      "reported": "holds",
+      "computed": {
+        "configuration": "feedback + switching + adaptive re-seeding",
+        "with": "coupled A, GF(257), b = 5, full-matrix keys, power map",
+        "round_trips_ok": true,
+        "reseeds": 494,
+        "adaptive_triggers": 369,
+        "selector_changes": 633,
+        "blocks_with_identity_power_map": 0,
+        "blocks": 1600
+      },
+      "status": "PASS",
+      "criterion": "property holds on every tested case",
+      "explanation": "",
+      "recommendation": ""
+    },
+    {
+      "id": "table5.joint_status",
+      "module": "Composition of extensions (Sec. 7.10, Table 5)",
+      "location": "Table 5, Sec. 7.10",
+      "description": "Revised Table 5 / Sec. 7.10 say joint operation of feedback with switching or adaptive re-seeding is 'pending' / 'unverified in the reference implementation'. The repository now tests joint correctness (comp.joint_A, comp.joint_B, comp.joint_AB); security of the composition and the unified GF(257) product cipher remain unestablished, as the manuscript states",
       "kind": "info",
       "reported": null,
       "computed": {
-        "axes": "all eight axes (7.4 and 7.5 together)",
-        "round_trips_ok": true,
-        "reseeds": 386,
-        "adaptive_triggers": 234,
-        "selector_changes": 698,
-        "blocks_with_identity_power_map": 0,
-        "blocks": 1600
+        "manuscript": "joint operation of feedback with switching or adaptive re-seeding: joint tests pending / unverified in the reference implementation",
+        "repository": "joint round-trip and cube-invariance tests pass; no security analysis"
       },
       "status": "INFO",
       "criterion": "",
@@ -3303,17 +3919,22 @@
       "recommendation": ""
     },
     {
-      "id": "sec710.variant_A_def17",
+      "id": "hist.table5_feedback_gfp",
       "module": "Composition of extensions (Sec. 7.10, Table 5)",
-      "location": "Sec. 7.10, Def. 17",
-      "description": "The same variant-A cipher with Definition 17 as written (g(c) = c/26): does encryption abort with Proposition 18 violated?",
-      "kind": "info",
-      "reported": null,
-      "computed": "yes, at block 2: Proposition 18 violated: (Fraction(12886025879, 6500000000),...",
+      "location": "Table 5, Sec. 7.10 (first submission)",
+      "description": "[first submission, verdict DISCREPANCY] Feedback (7.3) composes with the prime-field family (7.2) under g(c) = c/26 and eps = 1 - k - max b_i (the GF(257) seven-axis instantiation)",
+      "kind": "historical",
+      "reported": "7.3 composes with All (including 7.2: the GF(257) instantiation)",
+      "computed": {
+        "instances whose worst case leaves [0,1]^5": "40 / 40",
+        "random-plaintext runs that left the cube": "40 / 40",
+        "largest worst-case coordinate": 4.471307692307692,
+        "GF(257) joint cipher aborts": "yes, at block 2"
+      },
       "status": "INFO",
-      "criterion": "",
-      "explanation": "",
-      "recommendation": ""
+      "criterion": "x_n stays in [0,1]^b for every ciphertext over GF(257) with eps = 1 - k - max b_i",
+      "explanation": "With g(c) = c/26 over GF(257), eps g(c) reaches 256 eps/26, about 9.85 eps, so the worst case k + max b_i + 256 eps/26 exceeds 1 whenever eps > 0 and Proposition 18's invariance fails.",
+      "recommendation": "Revised Prop. 18 normalises by the modulus (g_m(c) = c/m, verified in prop18.general_modulus_*); revised Table 5 and Sec. 7.10 no longer claim universal composability."
     }
   ]
 }

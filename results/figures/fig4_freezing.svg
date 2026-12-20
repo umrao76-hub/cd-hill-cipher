@@ -665,21 +665,23 @@ z
 " style="stroke: #f47230; stroke-linejoin: miter"/>
     </defs>
     <g>
-     <use xlink:href="#m0afd2be61a" x="85.592096" y="207.554219" style="fill: #f47230; stroke: #f47230; stroke-linejoin: miter"/>
-     <use xlink:href="#m0afd2be61a" x="129.974942" y="207.554219" style="fill: #f47230; stroke: #f47230; stroke-linejoin: miter"/>
-     <use xlink:href="#m0afd2be61a" x="253.612871" y="207.554219" style="fill: #f47230; stroke: #f47230; stroke-linejoin: miter"/>
+     <use xlink:href="#m0afd2be61a" x="87.177198" y="207.554219" style="fill: #f47230; stroke: #f47230; stroke-linejoin: miter"/>
+     <use xlink:href="#m0afd2be61a" x="133.145146" y="207.554219" style="fill: #f47230; stroke: #f47230; stroke-linejoin: miter"/>
+     <use xlink:href="#m0afd2be61a" x="307.506327" y="207.554219" style="fill: #f47230; stroke: #f47230; stroke-linejoin: miter"/>
     </g>
    </g>
    <g id="line2d_40">
     <defs>
-     <path id="md9730fc609" d="M -0 3.5 
+     <path id="mcd398311d8" d="M -0 3.5 
 L 3.5 -3.5 
 L -3.5 -3.5 
 z
-" style="stroke: #00b894; stroke-linejoin: miter"/>
+" style="stroke: #666666; stroke-linejoin: miter"/>
     </defs>
     <g>
-     <use xlink:href="#md9730fc609" x="307.506327" y="207.554219" style="fill: #00b894; stroke: #00b894; stroke-linejoin: miter"/>
+     <use xlink:href="#mcd398311d8" x="85.592096" y="207.554219" style="fill-opacity: 0; stroke: #666666; stroke-linejoin: miter"/>
+     <use xlink:href="#mcd398311d8" x="129.974942" y="207.554219" style="fill-opacity: 0; stroke: #666666; stroke-linejoin: miter"/>
+     <use xlink:href="#mcd398311d8" x="253.612871" y="207.554219" style="fill-opacity: 0; stroke: #666666; stroke-linejoin: miter"/>
     </g>
    </g>
    <g id="patch_43">
@@ -704,19 +706,19 @@ L 323.357344 207.554219
    <g id="legend_1">
     <g id="line2d_41">
      <g>
-      <use xlink:href="#m0afd2be61a" x="156.059531" y="108.294687" style="fill: #f47230; stroke: #f47230; stroke-linejoin: miter"/>
+      <use xlink:href="#m0afd2be61a" x="128.31875" y="108.294687" style="fill: #f47230; stroke: #f47230; stroke-linejoin: miter"/>
      </g>
     </g>
     <g id="text_24">
-     <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start" x="168.659531" y="110.744687" transform="rotate(-0 168.659531 110.744687)">manuscript: median 18, 90th 46, max 124</text>
+     <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start" x="140.91875" y="110.744687" transform="rotate(-0 140.91875 110.744687)">revised manuscript: median 19, 90th 48, max 158</text>
     </g>
     <g id="line2d_42">
      <g>
-      <use xlink:href="#md9730fc609" x="156.059531" y="118.795234" style="fill: #00b894; stroke: #00b894; stroke-linejoin: miter"/>
+      <use xlink:href="#mcd398311d8" x="128.31875" y="118.795234" style="fill-opacity: 0; stroke: #666666; stroke-linejoin: miter"/>
      </g>
     </g>
     <g id="text_25">
-     <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start" x="168.659531" y="121.245234" transform="rotate(-0 168.659531 121.245234)">this run: maximum 158</text>
+     <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start" x="140.91875" y="121.245234" transform="rotate(-0 140.91875 121.245234)">first submission (withdrawn): 18, 46, 124</text>
     </g>
    </g>
   </g>

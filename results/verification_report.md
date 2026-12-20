@@ -8,10 +8,10 @@ Generated automatically by `verify_cd_hill.py`. Do not edit by hand.
 
 | Status | Count |
 |---|---|
-| PASS | 171 |
-| DISCREPANCY | 3 |
+| PASS | 195 |
+| DISCREPANCY | 0 |
 | FAIL | 0 |
-| INFO | 18 |
+| INFO | 26 |
 
 ## Base cipher and Section 5 worked examples (Examples 1-3)
 
@@ -84,13 +84,26 @@ Generated automatically by `verify_cd_hill.py`. Do not edit by hand.
 | **PASS** | `kpa.key_recovered` | Sec. 6.1 | CD-Hill: trials in which the base key K was recovered | 0 | 0 |
 | **PASS** | `kpa.sixth_decrypted` | Sec. 6.1 | CD-Hill: invertible K_hat decrypted the sixth block correctly | 0 | 0 |
 | **PASS** | `kpa.identity10` | Prop. 7(b) | Identity (10) K_hat = K + E (Delta P)^{-1} holds exactly in every trial | "holds" | {"main": 1000, "ensemble_trials": 20000} |
-| **PASS** | `kpa.singular_count` | Sec. 6.1 | Number of singular K_hat in 1000 trials (manuscript seed 1 vs our replication ensemble) | 732 | {"this_run_seed1": 698, "this_run_invertible": 302, "ensemble_pooled_rate": 0.7175, "bi... |
-| **INFO** | `kpa.seed1_vs_theory` | Sec. 6.1 | This repository's seed-1 run vs the Remark 8 prediction |  | {"singular": 698, "rate": 0.698, "theory": 0.71786, "binomial_p": 0.1706} |
-| **DISCREPANCY** | `kpa.replication_rate_1` | Sec. 6.1 | Manuscript's independent re-implementation rate 75.7% vs our ensemble | 0.757 | {"ensemble_pooled_rate": 0.7175, "binomial_p": 0.0055, "ensemble_min_rate": 0.693, "ens... |
-| **PASS** | `kpa.replication_rate_2` | Sec. 6.1 | Manuscript's independent re-implementation rate 70.2% vs our ensemble | 0.702 | {"ensemble_pooled_rate": 0.7175, "binomial_p": 0.2764, "ensemble_min_rate": 0.693, "ens... |
+| **PASS** | `kpa.singular_count` | Sec. 6.1 | Seed 1: number of singular K_hat in 1000 trials | 698 | 698 |
+| **PASS** | `kpa.invertible_count` | Sec. 6.1 | Seed 1: number of invertible K_hat | 302 | 302 |
+| **PASS** | `kpa.singular_rate` | Sec. 6.1 | Seed 1: singular fraction | 0.698 | 0.698 |
+| **PASS** | `kpa.reseed_within_6` | Sec. 6.1 | Seed 1: trials in which Algorithm 1 re-seeds within the six blocks | 152 | 152 |
+| **PASS** | `kpa.no_reseed_singular` | Sec. 6.1 | Sensitivity run without re-seeding: singular K_hat | 694 | 694 |
+| **PASS** | `kpa.protocol` | Sec. 6.1 | Trials follow the protocol documented in Sec. 6.1 and docs/MATHEMATICAL_ASSUMPTIONS.md (K uniform on GL4(Z26) by rejection; diagonal a_i ~ U(0.3, 0.95), k = max a_i; re-seeding per Algorithm 1) | "holds" | {"K invertible mod 26 in every trial": true, "k = max a_i in [0.3, 0.95]": true, "horiz... |
+| **PASS** | `kpa.ensemble_seeds` | Sec. 6.1 | Number of independent seeds in the pooled experiment | 20 | 20 |
+| **PASS** | `kpa.pooled_singular` | Sec. 6.1 / Abstract | Pooled singular count | 14350 | 14350 |
+| **PASS** | `kpa.pooled_trials` | Sec. 6.1 / Abstract | Pooled number of trials | 20000 | 20000 |
+| **PASS** | `kpa.pooled_rate` | Sec. 6.1 / Abstract | Pooled singular rate (percent, 2 decimals) | 71.75 | 71.75 |
+| **PASS** | `kpa.pooled_wilson99` | Sec. 6.1 | 99% Wilson interval of the pooled rate (percent, 1 decimal) | [70.9, 72.6] | [70.9, 72.6] |
+| **PASS** | `rem8.pooled_counts` | Remark 8 / Sec. 6.1 | Remark 8: pooled counts quoted | [14350, 20000] | [14350, 20000] |
+| **PASS** | `rem8.pooled_rate` | Remark 8 / Sec. 6.1 | Remark 8: pooled rate quoted | 0.7175 | 0.7175 |
+| **PASS** | `kpa.seed1_vs_theory` | Sec. 6.1 | Seed-1 singular count is consistent with Remark 8's random-matrix value | "consistent with Remark 8" | {"singular": 698, "theory": 0.717864, "binomial_p": 0.1706} |
 | **PASS** | `kpa.remark8_agreement` | Remark 8 | Pooled ensemble singularity rate agrees with Remark 8's random-matrix value | 0.718 | {"pooled_rate": 0.7175, "theory": 0.71786, "binomial_p": 0.9062} |
-| **INFO** | `kpa.diagnostics` | Sec. 6.1 | Extra diagnostics (seed 1): round-matrix recovery, re-seeds within the six blocks, trials whose six round keys were all equal |  | {"K_hat_equals_a_round_matrix": 0, "reseed_within_6_blocks": 152, "all_six_round_keys_e... |
-| **INFO** | `kpa.no_reseed_sensitivity` | Sec. 6.1 | Sensitivity variant without re-seeding (same random stream) |  | {"singular": 694, "sixth_block_decrypted": 0, "K_hat_equals_K": 0} |
+| **INFO** | `kpa.diagnostics` | Sec. 6.1 | Extra diagnostics (seed 1): round-matrix recovery, trials whose six round keys were all equal |  | {"K_hat_equals_a_round_matrix": 0, "all_six_round_keys_equal": 0} |
+| **INFO** | `kpa.no_reseed_structural` | Sec. 6.1 | Sensitivity variant without re-seeding: structural outcomes |  | {"sixth_block_decrypted": 0, "K_hat_equals_K": 0} |
+| **INFO** | `hist.kpa_singular_732` | Sec. 6.1 (first submission) | [first submission, verdict PASS] Singular K_hat = 732 of 1000 (unpublished script) |  | {"seed1_this_implementation": 698, "pooled_rate": 0.7175, "binomial_p": 0.3254} |
+| **INFO** | `hist.kpa_replication_rate_1` | Sec. 6.1 (first submission) | [first submission, verdict DISCREPANCY] Independent re-implementation singularity rate 75.7% |  | {"pooled_rate": 0.7175, "binomial_p": 0.0055, "ensemble_min_rate": 0.693, "ensemble_max... |
+| **INFO** | `hist.kpa_replication_rate_2` | Sec. 6.1 (first submission) | [first submission, verdict PASS] Independent re-implementation singularity rate 70.2% |  | {"pooled_rate": 0.7175, "binomial_p": 0.2764, "ensemble_min_rate": 0.693, "ensemble_max... |
 | **PASS** | `rem8.monte_carlo` | Remark 8 | Uniformly random 4x4 matrices mod 26 are singular at the rate 1-\|GL4(Z26)\|/26^16 (Monte Carlo, binomial p >= 0.01) | "holds" | {"samples": 200000, "singular_rate": 0.71767, "theory": 0.717864, "binomial_p": 0.8464} |
 
 ## Key-stream distribution and structural limitation (Section 6.2, Table 3, Remark 11)
@@ -108,8 +121,9 @@ Generated automatically by `verify_cd_hill.py`. Do not edit by hand.
 | **PASS** | `table3.chi2` | Table 3 | Pearson chi-square against uniform on the 12 units | 109000.0 | 109472.89279999997 |
 | **PASS** | `table3.p_value` | Table 3 | p-value of the frequency test (11 d.f.), via log-space incomplete gamma | -300 | {"log10_p": -23752.13, "scipy_sf": 0.0} |
 | **INFO** | `table3.df` | Table 3 | Degrees of freedom |  | 11 |
-| **INFO** | `rem11.rotation_no_effect` | Remark 11 | For A = (0.95/4) J the rotation re-seed leaves the whole trajectory exactly unchanged (A x depends only on the sum of x), not merely 'almost unchanged' |  | {"key_material_identical_first_300_blocks": true} |
+| **PASS** | `rem11.rotation_no_effect` | Remark 11 | Remark 11: for A = (0.95/4) J the contraction depends only on the coordinate sum, which rotation preserves, so the next iterate (and the whole key stream) is unchanged by re-seeding | "rotation preserves the coordinate sum exactly; the next contraction iterate is unchanged" | {"A_is_constant_matrix": true, "key_material_identical_first_300_blocks": true} |
 | **INFO** | `keystream.exploratory_random` | Sec. 6.2 / Remark 11 | Exploratory: frequency test on random Sec 6.1 instances (2000 blocks each). Not a manuscript claim; no uniformity is claimed for any variant. |  | {"random Sec 6.1 instances (re-seed max(1,N*))": 100, "rejected at 1% level": 100, "mea... |
+| **PASS** | `rem11.exploratory_reject` | Remark 11 | Remark 11: exploratory tests reject uniformity for both the feedback and the switching configuration (frequency test, log10 p < -2); no uniformity is claimed | "exploratory repository tests reject uniformity for both configurations examined (feedb... | {"feedback": {"distinct_symbols": 5, "log10_p": -2158.274}, "switching": {"distinct_sym... |
 | **INFO** | `keystream.exploratory.Sec_5_base,_re-seed_N*=3` | exploratory | Exploratory frequency test: Sec 5 base, re-seed N*=3 |  | {"distinct_symbols": 4, "chi2": 21904.132, "log10_p": -4739.963} |
 | **INFO** | `keystream.exploratory.Ext_7.3_feedback_eps=0.1` | exploratory | Exploratory frequency test: Ext 7.3 feedback eps=0.1 (random plaintext) |  | {"distinct_symbols": 5, "chi2": 10007.968, "log10_p": -2158.274} |
 | **INFO** | `keystream.exploratory.Ext_7.4_switching_(Remar` | exploratory | Exploratory frequency test: Ext 7.4 switching (Remark 21 variant) |  | {"distinct_symbols": 2, "chi2": 10000.0, "log10_p": -2156.546} |
@@ -118,9 +132,15 @@ Generated automatically by `verify_cd_hill.py`. Do not edit by hand.
 
 | Status | Check | Location | Description | Reported | Computed |
 |---|---|---|---|---|---|
-| **PASS** | `freeze.median` | Sec. 6.2 | Median freezing block over 1000 instances (no re-seeding) | 18 | {"this_run_seed2": 19.0, "ensemble_mean": 18.77, "ensemble_sd": 0.91, "ensemble_range":... |
-| **PASS** | `freeze.p90` | Sec. 6.2 | 90th percentile freezing block over 1000 instances (no re-seeding) | 46 | {"this_run_seed2": 48.0, "ensemble_mean": 48.03, "ensemble_sd": 1.44, "ensemble_range":... |
-| **PASS** | `freeze.max` | Sec. 6.2 | Maximum freezing block over 1000 instances (no re-seeding) | 124 | {"this_run_seed2": 158, "ensemble_mean": 127.65, "ensemble_sd": 18.31, "ensemble_range"... |
+| **PASS** | `freeze.median` | Sec. 6.2 | Seed 2: median freezing block over 1000 instances (no re-seeding) | 19 | 19.0 |
+| **INFO** | `freeze.median_ensemble` | Sec. 6.2 | Seed-2 median in the context of the replication ensemble (no manuscript claim; band = mean +/- 2.576 SD) |  | {"seed2": 19.0, "ensemble_mean": 18.77, "ensemble_sd": 0.91, "ensemble_range": [17.0, 2... |
+| **INFO** | `hist.freeze_median` | Sec. 6.2 (first submission) | [first submission, verdict PASS] Median freezing block 18 (unpublished script) |  | {"seed2_this_implementation": 19.0, "ensemble_mean": 18.77, "ensemble_sd": 0.91} |
+| **PASS** | `freeze.p90` | Sec. 6.2 | Seed 2: 90th percentile freezing block over 1000 instances (no re-seeding) | 48 | 48.0 |
+| **INFO** | `freeze.p90_ensemble` | Sec. 6.2 | Seed-2 90th percentile in the context of the replication ensemble (no manuscript claim; band = mean +/- 2.576 SD) |  | {"seed2": 48.0, "ensemble_mean": 48.03, "ensemble_sd": 1.44, "ensemble_range": [45.1000... |
+| **INFO** | `hist.freeze_p90` | Sec. 6.2 (first submission) | [first submission, verdict PASS] 90th percentile freezing block 46 (unpublished script) |  | {"seed2_this_implementation": 48.0, "ensemble_mean": 48.03, "ensemble_sd": 1.44} |
+| **PASS** | `freeze.max` | Sec. 6.2 | Seed 2: maximum freezing block over 1000 instances (no re-seeding) | 158 | 158 |
+| **INFO** | `freeze.max_ensemble` | Sec. 6.2 | Seed-2 maximum in the context of the replication ensemble (no manuscript claim; band = mean +/- 2.576 SD) |  | {"seed2": 158, "ensemble_mean": 127.65, "ensemble_sd": 18.31, "ensemble_range": [104, 1... |
+| **INFO** | `hist.freeze_max` | Sec. 6.2 (first submission) | [first submission, verdict PASS] Maximum freezing block 124 (unpublished script) |  | {"seed2_this_implementation": 158, "ensemble_mean": 127.65, "ensemble_sd": 18.31} |
 | **PASS** | `prop5b.bound_random` | Prop. 5(b) | Freezing block <= max(N(eta_phi), N(eta_psi)) + 1 in every instance (Proposition 5(b)) | "holds" | {"instances": 21000} |
 
 ## Keyspace and storage (Sections 6.3, 6.5, Remark 8, Proposition 16)
@@ -130,7 +150,7 @@ Generated automatically by `verify_cd_hill.py`. Do not edit by hand.
 | **PASS** | `keyspace.GL4_Z2` | Sec. 6.3 | \|GL4(Z2)\| from the product formula | 20160 | 20160 |
 | **PASS** | `keyspace.GL4_Z2_bruteforce` | Sec. 6.3 | \|GL4(Z2)\| by enumerating all 2^16 matrices equals the formula | "holds" | true |
 | **PASS** | `keyspace.formula_small_cases` | Sec. 6.3 | Group-order formula agrees with brute-force enumeration on small cases | "holds" | {"GL2(Z13)": true, "GL3(Z3)": true, "GL2(Z5)": true, "GL2(Z26)": true} |
-| **INFO** | `keyspace.GL4_Z13_exact` | Sec. 6.3 | \|GL4(Z13)\| exact value (reviewer request) |  | 610296923230525440 |
+| **PASS** | `keyspace.GL4_Z13_exact` | Sec. 6.3 | \|GL4(Z13)\| exact value, product of (13^4 - 13^i), i = 0..3 | 610296923230525440 | 610296923230525440 |
 | **PASS** | `keyspace.GL4_Z13` | Sec. 6.3 | \|GL4(Z13)\| (manuscript gives 6.10e17) | 6.1e+17 | 6.102969232305254e+17 |
 | **INFO** | `keyspace.GL4_Z26_exact` | Sec. 6.3 | \|GL4(Z26)\| exact value |  | 12303585972327392870400 |
 | **PASS** | `keyspace.crt` | Sec. 6.3 | \|GL4(Z26)\| = \|GL4(Z2)\| \|GL4(Z13)\| (CRT) | "holds" | true |
@@ -180,6 +200,10 @@ Generated automatically by `verify_cd_hill.py`. Do not edit by hand.
 | **PASS** | `ex6.decrypt` | Example 6 | Feedback decryption recovers MATHMATH | "holds" | true |
 | **PASS** | `prop18.invariance` | Prop. 18 | Cube invariance under feedback with eps = 1 - k - max b_i (worst-case bound and adversarial C = (25,...,25) runs) | "holds" | true |
 | **PASS** | `prop18.counterexample` | Sec. 7.3 | With k = 1/2, b_i = 1/2, x = 1, C = 25: any eps > 0 leaves the cube (checked for eps = 1/100) | "holds" | "105/104" |
+| **PASS** | `prop18.general_modulus_bound` | Prop. 18 (general modulus) | Revised Prop. 18: with g_m(c) = c/m and eps = 1 - k - max b_i the worst case k_i + b_i + eps (m-1)/m is < 1 (m in {26, 3, 29, 31, 37, 257}, d in {2, 3, 4, 5, 8}, diagonal and fully coupled A) | "with g_m(c) = c/m and 0 < eps <= 1 - k - max_i b_i, x_{n+1} in [0,1]^d for every modul... | {"instances": 120, "max_worst_case": 0.9999925015867027, "adversarial_runs": 120, "roun... |
+| **PASS** | `prop18.general_modulus_adversarial` | Prop. 18 (general modulus) | Revised Prop. 18: adversarial runs from x0 = (1, ..., 1) with C = (m-1, ..., m-1) every block stay in [0,1]^d | "holds" | {"runs": 120} |
+| **PASS** | `prop18.general_modulus_roundtrip` | Sec. 7.3 / Prop. 18 | Feedback ciphers over Z_26 and GF(p) (diagonal and full-matrix round keys; power map over GF(p); re-seeding at N*) decrypt correctly and every iterate stays in [0,1]^d | "holds" | {"round_trips": 120, "blocks": 2400} |
+| **PASS** | `prop18.modulus_enforced` | Sec. 7.3 (implementation) | The implementation refuses a feedback normalisation whose modulus differs from the cipher modulus (g_26 with a GF(257) cipher) | "holds" | true |
 | **PASS** | `ex7.s0` | Example 7 | Selector s_0 | 1 | 1 |
 | **PASS** | `ex7.x1` | Example 7 | x_1 | ["0.48", "0.37", "0.56", "0.25"] | ["12/25", "37/100", "14/25", "1/4"] |
 | **PASS** | `ex7.D1` | Example 7 | D_1 | [11, 9, 15, 7] | [11, 9, 15, 7] |
@@ -212,7 +236,7 @@ Generated automatically by `verify_cd_hill.py`. Do not edit by hand.
 | **PASS** | `ex9.noshift_text` | Example 9 | ... as text | "FKMU" | "FKMU" |
 | **PASS** | `ex9.decrypt` | Example 9 | Decryption recovers MATH | "holds" | true |
 | **PASS** | `prop26.symbolic` | Prop. 26 | det D = a1a2a3a4 - c1c2c3c4 proved symbolically over Z[a,c] (SymPy); c4 c1 c2 c3 = c1 c2 c3 c4 by commutativity | "holds" | {"det": "a1*a2*a3*a4 - c1*c2*c3*c4", "fallback_det": "a1*a2*a3*a4"} |
-| **PASS** | `prop26.numeric` | Prop. 26 | Bareiss determinant equals Prop. 26 and the fallback always yields a unit | "holds" | {"cases": 20000, "formula_mismatches": 0, "fallback_cases": 2316, "fallback_failures": 0} |
+| **PASS** | `prop26.numeric` | Prop. 26 | Bareiss determinant equals Prop. 26 and the fallback always yields a unit | "holds" | {"cases": 20000, "formula_mismatches": 0, "fallback_cases": 2359, "fallback_failures": 0} |
 | **INFO** | `prop26.general_b` | Sec. 7.6 | General b: det = prod(a) + (-1)^(b+1) prod(c) (symbolic, b = 2,3,5,6) |  | true |
 | **PASS** | `prop26.roundtrip` | Prop. 26 | Full-matrix round keys: random round trips | "holds" | true |
 | **PASS** | `ex10.detK` | Example 10 | det K (2x2) | 11 | 11 |
@@ -224,6 +248,7 @@ Generated automatically by `verify_cd_hill.py`. Do not edit by hand.
 | **PASS** | `ex10.text` | Example 10 | Ciphertext of HI | "WG" | "WG" |
 | **PASS** | `ex10.decrypt` | Example 10 | Decryption recovers HI | "holds" | true |
 | **PASS** | `prop27.roundtrip` | Prop. 27 | Correctness for b in {2,3,5,6,8} | "holds" | true |
+| **PASS** | `prop27.bound_3d` | Prop. 27 | Prop. 27 / 5(a): for n > N*, each phi(x_{n,i}) takes at most 3 values and D_n at most 3^d values (d in {2, 3, 5, 6}, 80 blocks past N*) | "3^d replaces 81 in Prop. 5(a)" | {"2": {"instances": 6, "max_values_per_coordinate": 2, "max_distinct_D": 2, "bound_3^d"... |
 | **PASS** | `prop27.identity10` | Prop. 27 | Identity (10) with b+1 pairs for b in {2,3,5,6,8} | "holds" | true |
 | **PASS** | `ex11.e_initial` | Example 11 | e_1 = 1 + floor(29 x_{1,1}) | 3 | 3 |
 | **PASS** | `ex11.skipped` | Example 11 | Exponents rejected (gcd with 30 > 1) | [3, 4, 5, 6] | [3, 4, 5, 6] |
@@ -236,16 +261,20 @@ Generated automatically by `verify_cd_hill.py`. Do not edit by hand.
 | **PASS** | `prop29.nonlinear` | Prop. 29 | sigma_e(a+b) != sigma_e(a) + sigma_e(b) for some a, b whenever e != 1 | "holds" | true |
 | **PASS** | `sec78.fixed_points` | Sec. 7.8 | sigma_e fixes 0, 1 and p-1 for every admissible (odd) e | "holds" | true |
 | **PASS** | `sec78.exponent_counts` | Sec. 7.8 | Number of distinct exponents reachable (= phi(p-1)) | {"31": 8, "257": 128} | {"31": 8, "257": 128} |
-| **DISCREPANCY** | `sec78.identity_exponent` | Sec. 7.8 (Security consequence) | 'The layer removes per-block linearity' for every block | "nonlinear for every block" | {"start values e0 giving sigma = identity": {"31": [1, 30], "257": [1, 256]}, "x_{n,1} ... |
+| **PASS** | `prop29.identity_cases` | Prop. 29 | Revised Prop. 29: an admissible exponent gives the identity map exactly when e = 1 (mod p-1) (all admissible e <= p, p in {3, 5, 7, 11, 13, 31, 257}; exhaustive over GF(p)) | "admissible e with e = 1 (mod p-1) gives the identity map" | {"3": {"admissible_exponents": 2, "identity_exponents": [1, 3], "non_identity_exponents... |
+| **PASS** | `prop29.non_identity_nonadditive` | Prop. 29 | Revised Prop. 29: every non-identity admissible power map is non-additive (explicit counterexample a, b for each e) | "every other admissible e gives a non-additive map" | true |
+| **INFO** | `prop29.gf3` | Prop. 29 | Over GF(3) every admissible exponent is odd, hence = 1 (mod 2): the layer is always the identity there |  | {"admissible_exponents": 2, "identity_exponents": [1, 3], "non_identity_exponents": 0} |
+| **PASS** | `sec78.identity_conditions` | Sec. 7.8 (Security consequence) | Sec. 7.8: Definition 28 selects e = 1 (mod p-1) exactly when x_{n,1} < 1/(p-2) (e = 1) or x_{n,1} = 1 (e = p); start values e0 in {1, p-1} | "Definition 28 can select e = 1 (mod p-1), including when x_{n,1} < 1/(p-2) or x_{n,1} ... | {"identity_start_values": {"5": [1, 4], "7": [1, 6], "11": [1, 10], "13": [1, 12], "31"... |
+| **PASS** | `prop29.correctness_both_cases` | Prop. 29 / Sec. 7.8 | Power-map ciphers over GF(31) decrypt correctly in identity blocks (C_n = K_n P_n + v_n) and in non-identity blocks; both kinds occur | "holds" | {"identity": 89, "non_identity": 115} |
+| **INFO** | `hist.sec78_every_block_nonlinear` | Sec. 7.8 (first submission) | [first submission, verdict DISCREPANCY] 'The layer removes per-block linearity' for every block |  | {"identity start values e0": {"5": [1, 4], "7": [1, 6], "11": [1, 10], "13": [1, 12], "... |
 
 ## Composition of extensions (Sec. 7.10, Table 5)
 
 | Status | Check | Location | Description | Reported | Computed |
 |---|---|---|---|---|---|
-| **PASS** | `comp.equivalence` | Sec. 7.10 | The composed schedule with one extension enabled reproduces the base, feedback, switching and adaptive schedules exactly (round keys and ciphertexts, 18 blocks) | "holds" | {"base, N* = 3 (Sec. 5)": true, "feedback (Example 6)": true, "switching (Example 7)": ... |
-| **DISCREPANCY** | `table5.feedback_gfp` | Table 5, Def. 17, Prop. 18, Sec. 7.10 | Ciphertext feedback (7.3) composes with the prime-field family (7.2) under Definition 17 and Proposition 18 as stated | "7.3 composes with All (including 7.2: the GF(257) instantiation)" | {"instances whose worst case leaves [0,1]^b": "40 / 40", "random-plaintext runs that le... |
-| **PASS** | `prop18.gfp_corrected` | Prop. 18 (corrected) | With g(c) = c/p and eps = 1 - k - max b_i, x_n stays in [0,1]^b over GF(257): worst-case bound <= 1, random runs and adversarial runs (x0 = 1, C = (256,...,256)) | "holds" | {"max worst case": 0.9991712062256809, "runs leaving cube": 0} |
-| **PASS** | `sec710.variant_A` | Sec. 7.10, Table 5 | Section 7.10 cipher over GF(257), b = 5, 7.1+7.2+7.3+7.4+7.6+7.7+7.8 with g(c) = c/p: every random instance decrypts correctly and stays in X | "holds" | {"axes": "7.1+7.2+7.3+7.4+7.6+7.7+7.8", "round_trips_ok": true, "reseeds": 219, "adapti... |
-| **PASS** | `sec710.variant_B` | Sec. 7.10, Table 5 | Section 7.10 cipher over GF(257), b = 5, 7.1+7.2+7.3+7.5+7.6+7.7+7.8 with g(c) = c/p: every random instance decrypts correctly and stays in X | "holds" | {"axes": "7.1+7.2+7.3+7.5+7.6+7.7+7.8", "round_trips_ok": true, "reseeds": 500, "adapti... |
-| **INFO** | `sec710.variant_AB` | Table 5 | 7.4 and 7.5 enabled together (Table 5 lists them as alternatives): correctness still holds; the exclusion is a design choice, not a correctness requirement. The trigger set [0, 1/M) of 7.5 lies inside the selector region s = 0 of 7.4, so the two read the same coordinate and are not independent |  | {"axes": "all eight axes (7.4 and 7.5 together)", "round_trips_ok": true, "reseeds": 38... |
-| **INFO** | `sec710.variant_A_def17` | Sec. 7.10, Def. 17 | The same variant-A cipher with Definition 17 as written (g(c) = c/26): does encryption abort with Proposition 18 violated? |  | "yes, at block 2: Proposition 18 violated: (Fraction(12886025879, 6500000000),..." |
+| **PASS** | `comp.equivalence` | Sec. 7.10 (implementation) | The composed schedule with one extension enabled reproduces the base, feedback, switching and adaptive schedules exactly (round keys and ciphertexts, 18 blocks) | "holds" | {"base, N* = 3 (Sec. 5)": true, "feedback (Example 6)": true, "switching (Example 7)": ... |
+| **PASS** | `comp.joint_A` | Table 5 / Sec. 7.10 (repository) | Repository joint-correctness test (beyond the manuscript, which lists it as pending): feedback + switching (7.3 + 7.4) with g_p(c) = c/p and a common admissible gain decrypts correctly and stays in X. Correctness only; no security claim | "holds" | {"configuration": "feedback + switching (7.3 + 7.4)", "with": "coupled A, GF(257), b = ... |
+| **PASS** | `comp.joint_B` | Table 5 / Sec. 7.10 (repository) | Repository joint-correctness test (beyond the manuscript, which lists it as pending): feedback + adaptive re-seeding (7.3 + 7.5) with g_p(c) = c/p and a common admissible gain decrypts correctly and stays in X. Correctness only; no security claim | "holds" | {"configuration": "feedback + adaptive re-seeding (7.3 + 7.5)", "with": "coupled A, GF(... |
+| **PASS** | `comp.joint_AB` | Table 5 / Sec. 7.10 (repository) | Repository joint-correctness test (beyond the manuscript, which lists it as pending): feedback + switching + adaptive re-seeding with g_p(c) = c/p and a common admissible gain decrypts correctly and stays in X. Correctness only; no security claim | "holds" | {"configuration": "feedback + switching + adaptive re-seeding", "with": "coupled A, GF(... |
+| **INFO** | `table5.joint_status` | Table 5, Sec. 7.10 | Revised Table 5 / Sec. 7.10 say joint operation of feedback with switching or adaptive re-seeding is 'pending' / 'unverified in the reference implementation'. The repository now tests joint correctness (comp.joint_A, comp.joint_B, comp.joint_AB); security of the composition and the unified GF(257) product cipher remain unestablished, as the manuscript states |  | {"manuscript": "joint operation of feedback with switching or adaptive re-seeding: join... |
+| **INFO** | `hist.table5_feedback_gfp` | Table 5, Sec. 7.10 (first submission) | [first submission, verdict DISCREPANCY] Feedback (7.3) composes with the prime-field family (7.2) under g(c) = c/26 and eps = 1 - k - max b_i (the GF(257) seven-axis instantiation) |  | {"instances whose worst case leaves [0,1]^5": "40 / 40", "random-plaintext runs that le... |

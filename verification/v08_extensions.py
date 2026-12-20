@@ -11,7 +11,10 @@ from cdhill import paper_inputs as I
 from cdhill.cipher import BaseSchedule, BidiagonalRoundKey, CDHillCipher, DiagonalRoundKey, PowerMapLayer
 from cdhill.contraction import AffineContraction, all_ones, diag_frac, in_unit_cube
 from cdhill.extensions import adaptive_reseed, coupled, feedback, full_matrix, higher_dim, power_map, prime_field, switching
+from cdhill.horizons import R_of, operational_horizon, reseed_horizon
 from cdhill.kpa import delta_matrix, error_matrix, linear_kpa_solve, random_contraction, random_gl
+from cdhill.quantizers import BASE_Z26, phi, prime_field_quantizers
+from cdhill.reported import orig, orig_loc, rep
 from cdhill.report import Recorder, write_json
 
 from .common import Context
@@ -130,6 +133,69 @@ def run(ctx: Context):
     x_next = Tc.apply((1, 1, 1, 1))[0] + Fraction(1, 100) * Fraction(25, 26)
     r.prop("prop18.counterexample", "With k = 1/2, b_i = 1/2, x = 1, C = 25: any eps > 0 leaves the cube "
            "(checked for eps = 1/100)", x_next > 1, str(x_next), location="Sec. 7.3")
+
+    # revised Prop. 18: g_m(c) = c/m, 0 < eps <= 1 - k - max b_i, any modulus m >= 2, any dimension d
+    moduli, dims = (26, 3, 29, 31, 37, 257), (2, 3, 4, 5, 8)
+    per_inst = 2 if ctx.quick else 4
+    g_stats = {"instances": 0, "max_worst_case": Fraction(0), "adversarial_runs": 0, "round_trips": 0,
+               "blocks": 0}
+    g_analytic = g_adv = g_rt = True
+    for m in moduli:
+        q = BASE_Z26 if m == 26 else prime_field_quantizers(m)
+        for d in dims:
+            for i in range(per_inst):
+                if i % 2 == 0:
+                    T = coupled.random_fully_coupled(rng, d)
+                    x0 = [Fraction(rng.randrange(1001), 1000) for _ in range(d)]
+                else:
+                    A_, b_, x0 = higher_dim.random_diagonal_instance(d, rng)
+                    T = AffineContraction(A_, b_)
+                e = feedback.max_admissible_gain(T)
+                if e <= 0:
+                    continue
+                g_stats["instances"] += 1
+                w = feedback.worst_case_coordinate(T, e, modulus=m)
+                g_stats["max_worst_case"] = max(g_stats["max_worst_case"], w)
+                g_analytic &= w < 1
+                adv = feedback.FeedbackSchedule(T, [1] * d, e, modulus=m)
+                try:
+                    for _ in range(25):
+                        g_adv &= in_unit_cube(adv.next_point())
+                        adv.after_block((m - 1,) * d)
+                except AssertionError:
+                    g_adv = False
+                g_stats["adversarial_runs"] += 1
+                h = operational_horizon(T, x0, Fraction(1, q.diag_cells))
+                builder = DiagonalRoundKey(q) if i % 2 else BidiagonalRoundKey(q)
+                layer = PowerMapLayer(m) if m != 26 else None
+                cph = CDHillCipher(higher_dim.random_invertible(d, m, rng),
+                                   feedback.FeedbackSchedule(T, x0, e, horizon=h, modulus=m), builder, layer)
+                msg = [tuple(rng.randrange(m) for _ in range(d)) for _ in range(20)]
+                cts, rks = cph.encrypt_blocks(msg)
+                g_rt &= cph.decrypt_blocks(cts)[0] == msg and all(in_unit_cube(rk.x) for rk in rks)
+                g_stats["round_trips"] += 1
+                g_stats["blocks"] += len(msg)
+    g_stats["max_worst_case"] = float(g_stats["max_worst_case"])
+    g_stats["moduli"], g_stats["dimensions"] = list(moduli), list(dims)
+    r.prop("prop18.general_modulus_bound", "Revised Prop. 18: with g_m(c) = c/m and eps = 1 - k - max b_i the "
+           "worst case k_i + b_i + eps (m-1)/m is < 1 (m in {26, 3, 29, 31, 37, 257}, d in {2, 3, 4, 5, 8}, "
+           "diagonal and fully coupled A)", g_analytic, g_stats, location="Prop. 18 (general modulus)",
+           reported=rep("prop18_general_modulus"))
+    r.prop("prop18.general_modulus_adversarial", "Revised Prop. 18: adversarial runs from x0 = (1, ..., 1) with "
+           "C = (m-1, ..., m-1) every block stay in [0,1]^d", g_adv, {"runs": g_stats["adversarial_runs"]},
+           location="Prop. 18 (general modulus)")
+    r.prop("prop18.general_modulus_roundtrip", "Feedback ciphers over Z_26 and GF(p) (diagonal and full-matrix "
+           "round keys; power map over GF(p); re-seeding at N*) decrypt correctly and every iterate stays in "
+           "[0,1]^d", g_rt, {"round_trips": g_stats["round_trips"], "blocks": g_stats["blocks"]},
+           location="Sec. 7.3 / Prop. 18")
+    mismatch = False
+    try:
+        CDHillCipher(higher_dim.random_invertible(4, 257, rng), feedback.FeedbackSchedule(T5, I.SEC5_X0, I.EX6_EPS),
+                     DiagonalRoundKey(prime_field_quantizers(257)))
+    except ValueError:
+        mismatch = True
+    r.prop("prop18.modulus_enforced", "The implementation refuses a feedback normalisation whose modulus differs "
+           "from the cipher modulus (g_26 with a GF(257) cipher)", mismatch, location="Sec. 7.3 (implementation)")
 
     # ===== 7.4 switching (Example 7, Prop 20, Remark 21) =========================
     T1, T2 = AffineContraction(I.EX7_A1, I.EX7_B1), AffineContraction(I.EX7_A2, I.EX7_B2)
@@ -264,6 +330,26 @@ def run(ctx: Context):
                 E = error_matrix(cb.K, rks, P)
                 id_ok &= K_hat == mz.mat_add(cb.K, mz.mat_mul(E, mz.mat_inv_mod(delta_matrix(P), 26), 26), 26)
     r.prop("prop27.roundtrip", "Correctness for b in {2,3,5,6,8}", hd_ok, location="Prop. 27")
+    p27_ok, p27 = True, {}
+    for bdim in (2, 3, 5, 6):
+        worst_coord, worst_D, tested = 0, 0, 0
+        for _ in range(6):
+            A_, b_, x0_ = higher_dim.random_diagonal_instance(bdim, rng)
+            T_ = AffineContraction(A_, b_)
+            if R_of(T_, x0_) == 0:
+                continue
+            N = reseed_horizon(T_, x0_)
+            xs = T_.trajectory(x0_, N + 80)[N + 1:]
+            Ds = [tuple(phi(t) for t in x) for x in xs]
+            per_coord = max(len({D[i] for D in Ds}) for i in range(bdim))
+            worst_coord, worst_D = max(worst_coord, per_coord), max(worst_D, len(set(Ds)))
+            p27_ok &= per_coord <= 3 and len(set(Ds)) <= 3 ** bdim
+            tested += 1
+        p27[bdim] = {"instances": tested, "max_values_per_coordinate": worst_coord,
+                     "max_distinct_D": worst_D, "bound_3^d": 3 ** bdim}
+    r.prop("prop27.bound_3d", "Prop. 27 / 5(a): for n > N*, each phi(x_{n,i}) takes at most 3 values and D_n at "
+           "most 3^d values (d in {2, 3, 5, 6}, 80 blocks past N*)", p27_ok, p27, location="Prop. 27",
+           reported=rep("prop27_bound"))
     r.prop("prop27.identity10", "Identity (10) with b+1 pairs for b in {2,3,5,6,8}", id_ok, location="Prop. 27")
 
     # ===== 7.8 power map (Example 11, Prop 29) =================================
@@ -298,20 +384,78 @@ def run(ctx: Context):
            location="Sec. 7.8")
     r.exact("sec78.exponent_counts", "Number of distinct exponents reachable (= phi(p-1))", counts,
             key="power_map_phi_counts")
-    ident = {p: power_map.identity_exponent_starts(p) for p in (31, 257)}
-    r.observation(
-        "sec78.identity_exponent",
-        "'The layer removes per-block linearity' for every block",
-        "nonlinear for every block", {"start values e0 giving sigma = identity": ident,
-                                      "x_{n,1} range for e0 = 1": {p: f"[0, 1/{p - 2})" for p in (31, 257)}},
-        not any(ident.values()), location="Sec. 7.8 (Security consequence)",
-        criterion="no admissible block has e_n = 1 (mod p-1)",
-        explanation="Definition 28 yields e_n = 1 whenever x_{n,1} < 1/(p-2), and e_n = p (= 1 mod p-1, "
-                    "so c^p = c) when x_{n,1} = 1; in those blocks sigma is the identity and the block map "
-                    "is linear. Proposition 29 itself is correct (it assumes e >= 2).",
-        recommendation="Either restrict the exponent to admissible values e >= 3 (e.g. map x_{n,1} onto the "
-                       "phi(p-1)-1 non-trivial units of Z_{p-1}) or state the exception explicitly in the "
-                       "security consequence of Section 7.8.")
+    # revised Prop. 29: identity iff e = 1 (mod p-1); every other admissible e is non-additive
+    p29, id_ok, nonid_ok = {}, True, True
+    for p in (3, 5, 7, 11, 13, 31, 257):
+        adm = [e for e in range(1, p + 1) if gcd(e, p - 1) == 1]          # Definition 28 reaches e <= p
+        ids, nonids = [], []
+        for e in adm:
+            is_id = all(pow(c, e, p) == c for c in range(p))
+            id_ok &= is_id == (e % (p - 1) == 1)
+            (ids if is_id else nonids).append(e)
+            if not is_id:
+                nonid_ok &= power_map.additivity_counterexample(p, e) is not None
+        p29[p] = {"admissible_exponents": len(adm), "identity_exponents": ids,
+                  "non_identity_exponents": len(nonids)}
+    r.prop("prop29.identity_cases", "Revised Prop. 29: an admissible exponent gives the identity map exactly when "
+           "e = 1 (mod p-1) (all admissible e <= p, p in {3, 5, 7, 11, 13, 31, 257}; exhaustive over GF(p))",
+           id_ok, p29, location="Prop. 29", reported=rep("prop29_identity"))
+    r.prop("prop29.non_identity_nonadditive", "Revised Prop. 29: every non-identity admissible power map is "
+           "non-additive (explicit counterexample a, b for each e)", nonid_ok, location="Prop. 29",
+           reported=rep("prop29_nonidentity"))
+    r.info("prop29.gf3", "Over GF(3) every admissible exponent is odd, hence = 1 (mod 2): the layer is always the "
+           "identity there", p29[3], location="Prop. 29")
+    ident = {p: power_map.identity_exponent_starts(p) for p in (5, 7, 11, 13, 31, 257)}
+    bnd_ok, bnd = True, {}
+    for p in (5, 7, 11, 13, 31, 257):
+        lay = PowerMapLayer(p)
+        cases = {"x = 0": Fraction(0), "x just below 1/(p-2)": Fraction(1, p - 2) - Fraction(1, 10**9),
+                 "x = 1/(p-2)": Fraction(1, p - 2), "x = (p-3)/(p-2)": Fraction(p - 3, p - 2), "x = 1": Fraction(1)}
+        got = {name: lay.exponent((x,))[1] % (p - 1) == 1 for name, x in cases.items()}
+        expect = {name: (x < Fraction(1, p - 2) or x == 1) for name, x in cases.items()}
+        bnd_ok &= got == expect and ident[p] == [1, p - 1]
+        bnd[p] = got
+    r.prop("sec78.identity_conditions", "Sec. 7.8: Definition 28 selects e = 1 (mod p-1) exactly when "
+           "x_{n,1} < 1/(p-2) (e = 1) or x_{n,1} = 1 (e = p); start values e0 in {1, p-1}",
+           bnd_ok, {"identity_start_values": ident, "boundary_cases": bnd}, location="Sec. 7.8 (Security consequence)",
+           reported=rep("sec78_identity_cases"))
+    # correctness in identity and non-identity blocks
+    p = 31
+    q31 = prime_field_quantizers(p)
+    blk = {"identity": 0, "non_identity": 0}
+    rt_ok, id_layer_ok = True, True
+    insts = [(diag_frac(["0.5", "0.4", "0.3", "0.2"]), ("0.5", "0.3", "0.2", "0.1"), (1, 0, 0, 0))]  # x_{n,1} = 1
+    for i in range(16):
+        a_, b_, x0_ = random_contraction(rng)
+        if i % 2 == 0:                       # first coordinate pinned below 1/(p-2)
+            a_[0], b_[0], x0_[0] = Fraction(3, 10), Fraction(rng.randrange(0, 20001), 10**6), Fraction(0)
+        insts.append((diag_frac(a_), b_, x0_))
+    for A_, b_, x0_ in insts:
+        T_ = AffineContraction(A_, b_)
+        cph = CDHillCipher(higher_dim.random_invertible(4, p, rng),
+                           BaseSchedule(T_, x0_, operational_horizon(T_, x0_, Fraction(1, q31.diag_cells))),
+                           DiagonalRoundKey(q31), PowerMapLayer(p))
+        msg = [tuple(rng.randrange(p) for _ in range(4)) for _ in range(12)]
+        cts, rks = cph.encrypt_blocks(msg)
+        rt_ok &= cph.decrypt_blocks(cts)[0] == msg
+        for rk, P_, C_ in zip(rks, msg, cts):
+            y = mz.vec_add(mz.mat_vec(mz.mat_mul(cph.K, rk.M, p), P_, p), rk.shift, p)
+            if rk.exponent % (p - 1) == 1:
+                blk["identity"] += 1
+                id_layer_ok &= tuple(C_) == tuple(y)
+            else:
+                blk["non_identity"] += 1
+    r.prop("prop29.correctness_both_cases", "Power-map ciphers over GF(31) decrypt correctly in identity blocks "
+           "(C_n = K_n P_n + v_n) and in non-identity blocks; both kinds occur", rt_ok and id_layer_ok
+           and blk["identity"] > 0 and blk["non_identity"] > 0, blk, location="Prop. 29 / Sec. 7.8")
+    r.historical("hist.sec78_every_block_nonlinear", "'The layer removes per-block linearity' for every block",
+                 orig("sec78_claim"), {"identity start values e0": ident},
+                 "DISCREPANCY", location=orig_loc("sec78_claim"),
+                 criterion="no admissible block has e_n = 1 (mod p-1)",
+                 explanation="Definition 28 yields e_n = 1 when x_{n,1} < 1/(p-2) and e_n = p (= 1 mod p-1) "
+                             "when x_{n,1} = 1; sigma is then the identity and the block map is affine.",
+                 resolution="Revised Prop. 29 states that e = 1 (mod p-1) gives the identity, and the Sec. 7.8 "
+                            "security consequence names both cases.")
     write_json(ctx.path("extensions", "extensions_summary.json"),
                {"prop13": p13, "prop26_symbolic": sym, "prop26_numeric": numc, "power_map_reachable": counts,
                 "power_map_identity_starts": ident, "remark21_selector_prefix": sel_m[:20],

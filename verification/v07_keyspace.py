@@ -24,7 +24,8 @@ def run(ctx: Context):
     ok_small = {f"GL{n}(Z{m})": brute_force_gl_order(n, m) == mz.gl_order_mod(n, m) for n, m in small}
     r.prop("keyspace.formula_small_cases", "Group-order formula agrees with brute-force enumeration on small cases",
            all(ok_small.values()), ok_small, location="Sec. 6.3")
-    r.info("keyspace.GL4_Z13_exact", "|GL4(Z13)| exact value (reviewer request)", g["GL4_Z13"], location="Sec. 6.3")
+    r.exact("keyspace.GL4_Z13_exact", "|GL4(Z13)| exact value, product of (13^4 - 13^i), i = 0..3", g["GL4_Z13"],
+            key="GL4_Z13_exact")
     r.numeric("keyspace.GL4_Z13", "|GL4(Z13)| (manuscript gives 6.10e17)", float(g["GL4_Z13"]),
               key="GL4_Z13_approx", rel_tol=0.005)
     r.info("keyspace.GL4_Z26_exact", "|GL4(Z26)| exact value", g["GL4_Z26"], location="Sec. 6.3")

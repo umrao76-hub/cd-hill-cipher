@@ -24,11 +24,15 @@ With only one feature enabled, the schedule reproduces
 :class:`~cdhill.extensions.adaptive_reseed.AdaptiveReseedSchedule` exactly;
 ``tests/test_composed.py`` checks this.
 
-Feedback normalisation. Definition 17 sets g(c) = c/26. Over GF(p), ciphertext
-components go up to p - 1, so eps * g(c) can reach eps (p-1)/26 > eps and
-Proposition 18 no longer guarantees x in [0,1]^b. ``g_modulus`` selects the
-divisor; ``g_modulus = p`` (that is, g(c) = c/p) keeps Proposition 18 valid
-with the manuscript's gain bound.
+Feedback normalisation follows the revised Proposition 18: g_m(c) = c/m with
+m the cipher modulus (``modulus``), and eps must satisfy the stated bound
+1 - k - max_i b_i for every map in use (a common admissible gain, Sec. 7.10).
+``divisor`` reproduces the first submission's g(c) = c/26 for regression tests.
+
+The revised manuscript (Table 5, Sec. 7.10) lists joint operation of feedback
+with switching or adaptive re-seeding as "joint tests pending". This class and
+``verification/v10_composition.py`` test joint *correctness* (round trips and
+cube invariance) only; no security property of the composition is claimed.
 """
 
 from __future__ import annotations
@@ -38,7 +42,7 @@ from typing import Optional, Sequence, Union
 
 from ..contraction import AffineContraction, ExactState, FracVec, frac_vec, in_unit_cube, to_fraction
 from .adaptive_reseed import tau
-from .feedback import sufficient_gain_bound
+from .feedback import admissible_gain
 from .switching import selector
 
 Maps = Union[AffineContraction, Sequence[AffineContraction]]
@@ -46,7 +50,7 @@ Maps = Union[AffineContraction, Sequence[AffineContraction]]
 
 class ComposedSchedule:
     def __init__(self, maps: Maps, x0: Sequence, *, horizon: Optional[int] = None,
-                 eps=None, g_modulus: int = 26, alphabet: int = 26,
+                 eps=None, modulus: int = 26, divisor: Optional[int] = None,
                  adaptive_M: Optional[int] = None, enforce_bound: bool = True):
         self.maps = (maps,) if isinstance(maps, AffineContraction) else tuple(maps)
         if len(self.maps) not in (1, 2):
@@ -57,13 +61,15 @@ class ComposedSchedule:
             raise ValueError("M must be at least 2")
         self.x0 = frac_vec(x0)
         self.horizon, self.adaptive_M = horizon, adaptive_M
-        self.g_modulus, self.alphabet = g_modulus, alphabet
+        self.modulus = modulus
+        self.divisor = modulus if divisor is None else divisor
         self.eps = None if eps is None else to_fraction(eps)
+        self.feedback_modulus = modulus if self.eps is not None else None
         if self.eps is not None and enforce_bound:
-            bound = min(sufficient_gain_bound(T, alphabet, g_modulus) for T in self.maps)
+            bound = min(admissible_gain(T, modulus, self.divisor) for T in self.maps)
             if not (0 < self.eps <= bound):
-                raise ValueError(f"eps={self.eps} outside (0, {bound}] for alphabet {alphabet}, "
-                                 f"g(c) = c/{g_modulus}")
+                raise ValueError(f"eps={self.eps} outside (0, {bound}] for modulus {modulus}, "
+                                 f"g(c) = c/{self.divisor}")
         self.reset()
 
     @property
@@ -95,7 +101,9 @@ class ComposedSchedule:
 
     def after_block(self, ciphertext: Sequence[int]) -> bool:
         if self.eps is not None:
-            self.pending = tuple(self.eps * Fraction(c, self.g_modulus) for c in ciphertext)
+            if any(not (0 <= c < self.modulus) for c in ciphertext):
+                raise ValueError("ciphertext components must be canonical representatives 0 <= c < m")
+            self.pending = tuple(self.eps * Fraction(c, self.divisor) for c in ciphertext)
         self.cnt += 1
         fired = self.adaptive_M is not None and tau(self.last, self.adaptive_M) == 0
         if fired:

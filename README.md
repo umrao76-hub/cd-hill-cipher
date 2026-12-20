@@ -18,7 +18,7 @@ This repository contains:
 - **`verify_cd_hill.py`**: the master script. It recomputes every number in the
   manuscript, compares each with the reported value and writes PASS / FAIL /
   DISCREPANCY reports, data files and figures.
-- **`tests/`**: 112 pytest unit tests.
+- **`tests/`**: 131 pytest unit tests.
 - **`results/`**: the committed output of a full run. Re-running the script
   regenerates it byte for byte; see [Reproducibility](#reproducibility).
 
@@ -51,7 +51,7 @@ To reproduce with the exact package versions used for the committed results, run
 
 ## Results at a glance (full mode)
 
-**185 checks: 167 PASS, 2 DISCREPANCY, 0 FAIL, 16 INFO.** The authoritative list is
+**192 checks: 171 PASS, 3 DISCREPANCY, 0 FAIL, 18 INFO.** The authoritative list is
 [results/verification_report.md](results/verification_report.md).
 
 | Manuscript item | Outcome |
@@ -69,6 +69,8 @@ To reproduce with the exact package versions used for the committed results, run
 | Keyspace (20160, 6.10×10¹⁷, 1.23×10²², 73.4 bits, 2^79.2), storage | PASS (exact) |
 | Propositions 3, 4, 5, 7, 13, 15, 18, 20, 24, 26, 27, 29; Lemmas 2, 10 | PASS (property checks; Prop. 26 proved symbolically) |
 | Sec. 7.8: "the layer removes per-block linearity" | **DISCREPANCY**: exponent e_n ≡ 1 (identity map) when x_{n,1} < 1/(p−2) or x_{n,1} = 1 |
+| Sec. 7.10 richest instantiation over GF(257), both variants (7.4 or 7.5) | PASS with g(c) = c/p (exact round trips, iterates stay in X) |
+| Table 5: feedback (7.3) composes with GF(p) (7.2) under Definition 17 | **DISCREPANCY**: g(c) = c/26 breaks Prop. 18 over GF(257); every instance leaves the cube |
 
 Each discrepancy, with a possible explanation and a recommended correction, is in
 [results/discrepancies.md](results/discrepancies.md) (generated) and
@@ -98,11 +100,12 @@ cdhill/                     library
   keystream.py              key-stream distribution and freezing analysis (Section 6.2)
   keyspace.py               keyspace and storage arithmetic (Sections 6.3, 6.5)
   stats.py                  chi-square (log-space p-values), binomial tests
-  extensions/               the eight Section 7 extensions, one module each
+  extensions/               the eight Section 7 extensions, one module each, and
+                            composed.py (Sec. 7.10: feedback + switching + adaptive re-seeding)
   paper_inputs.py           manuscript INPUT parameters (keys, contractions, seeds)
   reported.py               manuscript REPORTED values, used only for comparison
   report.py                 check records and report writers
-verification/               v01..v08 verification modules, v09 figures
+verification/               v01..v08 and v10 verification modules, v09 figures
 tests/                      pytest suite
 verify_cd_hill.py           master script
 results/                    generated reports, CSV/JSON data, figures, checksums
@@ -122,6 +125,7 @@ The eight extensions map to modules as follows:
 | 7.6 | Full-matrix round keys | `cdhill/extensions/full_matrix.py` + `cipher.BidiagonalRoundKey` |
 | 7.7 | Higher-dimensional (b×b) | `cdhill/extensions/higher_dim.py` (the core cipher works for any b) |
 | 7.8 | Power-map substitution | `cdhill/extensions/power_map.py` + `cipher.PowerMapLayer` |
+| 7.10 | Composition (Table 5) | `cdhill/extensions/composed.py` (`ComposedSchedule`) + `verification/v10_composition.py` |
 
 ## Using the library
 

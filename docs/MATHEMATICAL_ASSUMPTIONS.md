@@ -87,3 +87,20 @@ tuned to make a result match.
     unless a horizon is passed explicitly.
 21. **Power map (Def. 28).** The exponent incrementation is unbounded (e may
     reach p). The selected e is the first integer ≥ e₀ coprime to p − 1.
+22. **Composition (Sec. 7.10).** `ComposedSchedule` combines 7.3, 7.4 and 7.5
+    in this order within a step: the selector s_n is read from the current
+    state, the selected map is applied, the pending feedback εg(C_{n−1}) is
+    added, block n is enciphered, then the adaptive trigger τ_n and the hard
+    horizon N* decide whether to rotate. With a single extension enabled the
+    schedule reproduces the stand-alone one exactly. Under switching, ε must
+    satisfy the Proposition 18 bound for *both* maps.
+23. **Feedback over GF(p).** Definition 17 fixes g(c) = c/26, which is not
+    admissible over GF(p) for p > 27 (see D3 in
+    [MANUSCRIPT_CORRECTIONS.md](MANUSCRIPT_CORRECTIONS.md)). The Section 7.10
+    instantiation in this repository uses g(c) = c/p; the module
+    `verification/v10_composition.py` reports both rules.
+24. **Section 7.10 random instances.** b = 5, p = 257; every A_ij drawn from
+    {0.010, …, 0.140} (fully coupled, row sums ≤ 0.705), b_i ≤ 0.6(1 − k);
+    ε = min over the maps of 1 − k − max bᵢ; horizon N* from the first map with
+    δ_φ = 1/(p − 1); M = 3; full-matrix round keys over GF(257) and the power
+    map.

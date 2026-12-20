@@ -132,6 +132,9 @@ REPORTED = {
     "ex11_d": {"loc": "Example 11", "value": 13},
     "ex11_C1": {"loc": "Example 11", "value": (17, 1, 8, 17)},
     "power_map_phi_counts": {"loc": "Sec. 7.8", "value": {31: 8, 257: 128}},
+    # --- Section 7.10 ---
+    "table5_feedback_composes": {"loc": "Table 5, Def. 17, Prop. 18, Sec. 7.10",
+                                 "value": "7.3 composes with All (including 7.2: the GF(257) instantiation)"},
 }
 
 

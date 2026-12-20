@@ -1,0 +1,53 @@
+{
+  "p": 257,
+  "b": 5,
+  "adaptive_M": 3,
+  "trials_per_variant": 40,
+  "blocks_per_trial": 40,
+  "prop18_gfp": {
+    "eps": "1 - k - max_i b_i (Proposition 18 as stated)",
+    "g=c/26": {
+      "instances_with_worst_case_above_1": 40,
+      "instances": 40,
+      "max_worst_case_coordinate": "14799/3250",
+      "random_runs": 40,
+      "runs_leaving_cube": 40
+    },
+    "g=c/p": {
+      "max_worst_case_coordinate": "256787/257000",
+      "random_runs": 40,
+      "runs_leaving_cube": 0,
+      "adversarial_runs_in_cube": true
+    }
+  },
+  "richest_instantiation": {
+    "A": {
+      "axes": "7.1+7.2+7.3+7.4+7.6+7.7+7.8",
+      "round_trips_ok": true,
+      "reseeds": 219,
+      "adaptive_triggers": 0,
+      "selector_changes": 455,
+      "blocks_with_identity_power_map": 0,
+      "blocks": 1600
+    },
+    "B": {
+      "axes": "7.1+7.2+7.3+7.5+7.6+7.7+7.8",
+      "round_trips_ok": true,
+      "reseeds": 500,
+      "adaptive_triggers": 367,
+      "selector_changes": 0,
+      "blocks_with_identity_power_map": 0,
+      "blocks": 1600
+    },
+    "AB": {
+      "axes": "all eight axes (7.4 and 7.5 together)",
+      "round_trips_ok": true,
+      "reseeds": 386,
+      "adaptive_triggers": 234,
+      "selector_changes": 698,
+      "blocks_with_identity_power_map": 0,
+      "blocks": 1600
+    }
+  },
+  "variant_A_with_g_c_over_26": "yes, at block 2: Proposition 18 violated: (Fraction(12886025879, 6500000000),..."
+}

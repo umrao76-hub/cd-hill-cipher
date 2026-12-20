@@ -60,6 +60,7 @@ def environment(mode: str, ctx: Context) -> dict:
             "replication_ensemble (this repository)": list(ctx.ensemble_seeds[:5] if ctx.quick else ctx.ensemble_seeds),
             "v02 random instances": 20261, "v03 random instances": 20262, "v04 Remark 8 Monte Carlo": 20263,
             "v05 exploratory key streams": 20264, "v08 extension tests": 20265,
+            "v10 composition tests": 20266,
         },
     }
 

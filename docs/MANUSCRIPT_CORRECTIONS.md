@@ -6,10 +6,11 @@ This document interprets the automatically generated reports
 here comes from the full run committed in `results/`. Re-running
 `verify_cd_hill.py` regenerates it.
 
-**Overall:** 185 checks: **167 PASS, 2 DISCREPANCY, 0 FAIL**, 16 INFO. All
+**Overall:** 192 checks: **171 PASS, 3 DISCREPANCY, 0 FAIL**, 18 INFO. All
 deterministic results in the manuscript are reproduced exactly: Section 5,
 Tables 1–3, Examples 1–11, Remark 6, Remark 8's constants, the keyspace and the
-storage figures. No proposition was contradicted.
+storage figures. No proposition was contradicted as stated; the one composition
+claim that fails (Table 5, feedback over GF(p)) is D3.
 
 ---
 
@@ -51,6 +52,32 @@ admissible exponents, e.g. the φ(p−1) − 1 units of Z_{p−1} other than 1. 
 definition is kept, add: "If e_n ≡ 1 (mod p−1), which happens when
 x_{n,1} < 1/(p−2) or x_{n,1} = 1, the layer is the identity for that block."
 
+### D3. Table 5 and Section 7.10: ciphertext feedback does not compose with GF(p) as defined
+
+| | Value |
+|---|---|
+| Reported | Table 5: 7.3 (ciphertext feedback) composes with "All". Section 7.10: "a coupled contraction over GF(257) combining seven of the eight axes" |
+| Computed | Definition 17 fixes g(c) = c/26. Over GF(257), ciphertext components reach 256, so εg(c) reaches 256ε/26 ≈ 9.85ε. With ε = 1 − k − max bᵢ (Proposition 18), the worst-case coordinate k + max bᵢ + 256ε/26 exceeds 1 in **40/40** random fully coupled 5-D instances (largest value 4.55), and **40/40** random-plaintext runs leave [0,1]⁵. The quantizers are then undefined and the Section 7.10 cipher aborts. |
+| With g(c) = c/p | Worst case ≤ 0.9992 < 1, no random or adversarial run (x₀ = 1, C = (256,…,256)) leaves the cube, and both Section 7.10 variants (7.4 or 7.5) round-trip exactly over GF(257) with b = 5, full-matrix round keys and the power map (40 instances × 40 blocks each) |
+| Status | DISCREPANCY (composition claim fails under the definitions as written) |
+
+**Possible explanation.** Definition 17 and Proposition 18 were written for the
+base Z₂₆ cipher, where (m − 1)/26 = 25/26 < 1 makes the bound work. Table 5 then
+asserts composability without re-checking the normalisation for the
+prime-field family.
+
+**Recommended correction.** In Definition 17 write g(c) = c/m, where m is the
+alphabet size (26 for Z₂₆, p for GF(p)). Proposition 18 and its proof then hold
+unchanged, because (m − 1)/m < 1. Alternatively, keep g(c) = c/26 and require
+ε ≤ (1 − k − max bᵢ) · 26/(p − 1) over GF(p). Under switching (7.4 + 7.3), ε must
+satisfy the bound for both maps: ε ≤ min_s (1 − k_s − max b_{s,i}).
+
+**Related (not a discrepancy).** Table 5 lists 7.4 and 7.5 as alternatives.
+With both enabled the cipher is still correct (40 instances, exact round
+trips), so the exclusion is a design choice. It may help to say why: the
+trigger set [0, 1/M) of 7.5 lies inside the selector region s = 0 of 7.4, so
+the two mechanisms read the same coordinate and are not independent.
+
 ---
 
 ## 2. Results reproduced exactly (selection)
@@ -84,11 +111,23 @@ x_{n,1} < 1/(p−2) or x_{n,1} = 1, the layer is the identity for that block."
 Exact counts differ because the manuscript's script, sampling code and draw
 order are unpublished; the seed alone does not determine them.
 
-**Recommended correction.** In Data availability, state that the counts come
-from the archived script, and cite the repository release. Specify the
-protocol details in docs/MATHEMATICAL_ASSUMPTIONS.md items 7–12 (re-seeding
-inside the six blocks, the sampling of the static shift v, the conditioning on
-ΔP) and the exact freezing-time definition.
+**Contribution (vi) and Data availability claim that the script "reproduces
+every numerical value".** This is true of this repository for every
+deterministic value, but not for the stochastic ones above. To make the
+sentence literally true, replace the stochastic numbers with this script's
+output (all values are in `results/kpa/kpa_summary.json` and
+`results/freezing/freezing_summary.json`):
+
+| Manuscript sentence (Sec. 6) | Replace with |
+|---|---|
+| "K̂ was singular in 732 trials … the remaining 268" | "K̂ was singular in 698 trials (69.8%) … the remaining 302" (seed 1) |
+| "rates of 75.7% and 70.2%" (independent re-implementation) | "a pooled rate of 71.75% over 20 further seeds (20 000 trials; Wilson 99% CI 70.9–72.6%), against the theoretical 71.79% of Remark 8" |
+| Freezing "median 18, 90th percentile 46, maximum 124" | "median 19, 90th percentile 48, maximum 158" (seed 2); optionally add the 20-seed means 18.8 / 48.0 / 127.7 |
+
+Also: in Data availability, cite the repository release (tag and Zenodo DOI).
+Specify the protocol details in docs/MATHEMATICAL_ASSUMPTIONS.md items 7–12
+(re-seeding inside the six blocks, the sampling of the static shift v, the
+conditioning on ΔP) and the exact freezing-time definition.
 
 ## 4. Clarifications recommended (not discrepancies)
 

@@ -60,6 +60,7 @@ given seed is the same on every platform and Python 3 version.
 | Remark 8 Monte Carlo (200 000 random matrices) | 20263 | this repository |
 | Exploratory key-stream comparison | 20264 | this repository |
 | Extension property tests | 20265 | this repository |
+| Composition tests (Sec. 7.10, Table 5) | 20266 | this repository |
 
 The manuscript's seeds are reused, but its draw order and sampling code are
 unknown, so its individual trials cannot be regenerated. The draw order used
@@ -82,6 +83,7 @@ static shift v, then the plaintexts.
 | `freezing/` | Freezing block for each instance (seed 2), ensemble summaries |
 | `keyspace/keyspace.json` | Exact group orders, Remark 8 factors, storage |
 | `extensions/extensions_summary.json` | Prop. 13 checks, Prop. 26 symbolic determinant, power-map data |
+| `extensions/composition_summary.json` | Sec. 7.10 instantiations over GF(257), Prop. 18 under g(c) = c/26 and c/p |
 | `data/convergence.csv` | Data behind Figure 1 |
 | `figures/*.png, *.svg` | Figures 1–4 |
 | `environment.json` | Platform, versions, seeds, module runtimes |

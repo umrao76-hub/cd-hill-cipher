@@ -43,17 +43,19 @@
     "v03 random instances": 20262,
     "v04 Remark 8 Monte Carlo": 20263,
     "v05 exploratory key streams": 20264,
-    "v08 extension tests": 20265
+    "v08 extension tests": 20265,
+    "v10 composition tests": 20266
   },
   "module_runtime_s": {
-    "v01_base_cipher": 0.17,
-    "v02_horizons": 2.11,
-    "v03_theory": 8.87,
-    "v04_kpa": 116.5,
-    "v05_keystream": 15.73,
-    "v06_freezing": 86.93,
-    "v07_keyspace": 3.14,
-    "v08_extensions": 2.9,
-    "v09_figures": 9.73
+    "v01_base_cipher": 0.09,
+    "v02_horizons": 2.2,
+    "v03_theory": 5.54,
+    "v04_kpa": 67.46,
+    "v05_keystream": 11.34,
+    "v06_freezing": 48.45,
+    "v07_keyspace": 1.88,
+    "v08_extensions": 9.27,
+    "v10_composition": 3.06,
+    "v09_figures": 4.97
   }
 }

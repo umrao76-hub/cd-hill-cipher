@@ -11,5 +11,6 @@ Sec.   Extension                       Module
 7.6    Full-matrix round keys          :mod:`cdhill.extensions.full_matrix`
 7.7    b x b blocks                    :mod:`cdhill.extensions.higher_dim`
 7.8    Power-map substitution          :mod:`cdhill.extensions.power_map`
+7.10   Composition (Table 5)           :mod:`cdhill.extensions.composed`
 =====  ==============================  ===================================
 """

@@ -8,10 +8,10 @@ Generated automatically by `verify_cd_hill.py`. Do not edit by hand.
 
 | Status | Count |
 |---|---|
-| PASS | 167 |
-| DISCREPANCY | 2 |
+| PASS | 171 |
+| DISCREPANCY | 3 |
 | FAIL | 0 |
-| INFO | 16 |
+| INFO | 18 |
 
 ## Base cipher and Section 5 worked examples (Examples 1-3)
 
@@ -237,3 +237,15 @@ Generated automatically by `verify_cd_hill.py`. Do not edit by hand.
 | **PASS** | `sec78.fixed_points` | Sec. 7.8 | sigma_e fixes 0, 1 and p-1 for every admissible (odd) e | "holds" | true |
 | **PASS** | `sec78.exponent_counts` | Sec. 7.8 | Number of distinct exponents reachable (= phi(p-1)) | {"31": 8, "257": 128} | {"31": 8, "257": 128} |
 | **DISCREPANCY** | `sec78.identity_exponent` | Sec. 7.8 (Security consequence) | 'The layer removes per-block linearity' for every block | "nonlinear for every block" | {"start values e0 giving sigma = identity": {"31": [1, 30], "257": [1, 256]}, "x_{n,1} ... |
+
+## Composition of extensions (Sec. 7.10, Table 5)
+
+| Status | Check | Location | Description | Reported | Computed |
+|---|---|---|---|---|---|
+| **PASS** | `comp.equivalence` | Sec. 7.10 | The composed schedule with one extension enabled reproduces the base, feedback, switching and adaptive schedules exactly (round keys and ciphertexts, 18 blocks) | "holds" | {"base, N* = 3 (Sec. 5)": true, "feedback (Example 6)": true, "switching (Example 7)": ... |
+| **DISCREPANCY** | `table5.feedback_gfp` | Table 5, Def. 17, Prop. 18, Sec. 7.10 | Ciphertext feedback (7.3) composes with the prime-field family (7.2) under Definition 17 and Proposition 18 as stated | "7.3 composes with All (including 7.2: the GF(257) instantiation)" | {"instances whose worst case leaves [0,1]^b": "40 / 40", "random-plaintext runs that le... |
+| **PASS** | `prop18.gfp_corrected` | Prop. 18 (corrected) | With g(c) = c/p and eps = 1 - k - max b_i, x_n stays in [0,1]^b over GF(257): worst-case bound <= 1, random runs and adversarial runs (x0 = 1, C = (256,...,256)) | "holds" | {"max worst case": 0.9991712062256809, "runs leaving cube": 0} |
+| **PASS** | `sec710.variant_A` | Sec. 7.10, Table 5 | Section 7.10 cipher over GF(257), b = 5, 7.1+7.2+7.3+7.4+7.6+7.7+7.8 with g(c) = c/p: every random instance decrypts correctly and stays in X | "holds" | {"axes": "7.1+7.2+7.3+7.4+7.6+7.7+7.8", "round_trips_ok": true, "reseeds": 219, "adapti... |
+| **PASS** | `sec710.variant_B` | Sec. 7.10, Table 5 | Section 7.10 cipher over GF(257), b = 5, 7.1+7.2+7.3+7.5+7.6+7.7+7.8 with g(c) = c/p: every random instance decrypts correctly and stays in X | "holds" | {"axes": "7.1+7.2+7.3+7.5+7.6+7.7+7.8", "round_trips_ok": true, "reseeds": 500, "adapti... |
+| **INFO** | `sec710.variant_AB` | Table 5 | 7.4 and 7.5 enabled together (Table 5 lists them as alternatives): correctness still holds; the exclusion is a design choice, not a correctness requirement. The trigger set [0, 1/M) of 7.5 lies inside the selector region s = 0 of 7.4, so the two read the same coordinate and are not independent |  | {"axes": "all eight axes (7.4 and 7.5 together)", "round_trips_ok": true, "reseeds": 38... |
+| **INFO** | `sec710.variant_A_def17` | Sec. 7.10, Def. 17 | The same variant-A cipher with Definition 17 as written (g(c) = c/26): does encryption abort with Proposition 18 violated? |  | "yes, at block 2: Proposition 18 violated: (Fraction(12886025879, 6500000000),..." |

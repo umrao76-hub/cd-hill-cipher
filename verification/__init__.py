@@ -16,4 +16,5 @@ MODULES = [
     "v06_freezing",
     "v07_keyspace",
     "v08_extensions",
+    "v10_composition",
 ]
